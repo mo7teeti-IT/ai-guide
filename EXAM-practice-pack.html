@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINAL EXAM — Practice Pack (2 hardest Qs per chapter)</title>
+<style>
+  :root{--purple:#7b2d8e;--red:#e8232a;--blue:#1aa3e8;--green:#7cc242;--orange:#e8821a;--ink:#222;--muted:#666;--line:#e3e3e8;--bg:#faf7fc;}
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.55}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 18px 90px}
+  header.top{background:linear-gradient(135deg,#7b2d8e,#a23fb8);color:#fff;border-radius:16px;padding:24px 26px;margin-bottom:16px;box-shadow:0 6px 22px rgba(123,45,142,.25)}
+  header.top h1{margin:0 0 6px;font-size:27px}
+  header.top p{margin:0;opacity:.92;font-size:13.5px}
+  .how{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-bottom:14px;font-size:13.5px}
+  .how b{color:var(--purple)}
+  .zone{border-radius:13px;padding:11px 18px;margin:30px 0 8px;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px}
+  .zone small{font-weight:400;opacity:.9;font-size:12px}
+  .z-do{background:linear-gradient(90deg,#b8431a,#e8821a)}
+  .z-know{background:linear-gradient(90deg,#1278b0,#1aa3e8)}
+  .ch{font-size:18px;color:var(--purple);font-weight:700;margin:22px 0 4px;border-bottom:3px solid var(--purple);padding-bottom:6px}
+  .ch .tag{font-size:11px;font-weight:700;color:#fff;border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .t-do{background:var(--orange)} .t-know{background:var(--blue)}
+  .q{background:#fff;border:1px solid var(--line);border-left:6px solid var(--orange);border-radius:12px;padding:14px 18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  .q.know{border-left-color:var(--blue)}
+  .q .qh{font-weight:700;color:var(--red);margin-bottom:6px}
+  .q .body{font-size:14px}
+  details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  summary{cursor:pointer;font-weight:700;color:var(--green);font-size:13.5px}
+  summary::marker{color:var(--orange)}
+  details[open] summary{margin-bottom:8px}
+  .ans{font-size:13.5px}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--purple);color:#fff}
+  tr:nth-child(even) td{background:#faf7fc}
+  code{background:#f3eef6;border:1px solid #e3d6ea;border-radius:5px;padding:1px 5px;font-family:Consolas,monospace;font-size:12.5px;color:#6a2080}
+  .seq{font-family:Consolas,monospace;font-weight:700;background:#f3eef6;border-radius:7px;padding:6px 10px;display:inline-block;margin:3px 0}
+  ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+  ol.tight{margin:6px 0;padding-left:22px}ol.tight li{margin:3px 0}
+  .key{background:#eef7fd;border-left:4px solid var(--blue);padding:8px 12px;border-radius:6px;margin:8px 0}
+  .formula{background:#2d2235;color:#f0e9f5;border-radius:8px;padding:10px 14px;font-family:Consolas,monospace;font-size:13px;margin:6px 0}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>🎯 Final Exam — Practice Pack</h1>
+    <p>2 hardest questions per chapter · DO-chapters first · Foundation of Artificial Intelligence</p>
+  </header>
+  <div class="how">
+    <b>How to use this (you have ~3 hrs):</b> Work top-to-bottom. <b>Try each question on paper FIRST</b>, then click <i>"▸ Show worked solution"</i> to check. The orange <b>🔧 DO</b> chapters are where practice matters most — if you can solve those 8 problems, you've covered the calculable half of the exam. Then skim the blue <b>📖 KNOW</b> answers out loud.
+  </div>
+
+  <!-- ===================== DO ZONE ===================== -->
+  <div class="zone z-do">🔧 DO CHAPTERS — practice these with pen &amp; calculator <small>(highest point-per-minute)</small></div>
+
+  <!-- CH3 -->
+  <div class="ch">Chapter 3 — Uninformed Search <span class="tag t-do">DO</span></div>
+
+  <div class="q">
+    <div class="qh">Q3.1 — Run a full UCS trace (Source → Dest)</div>
+    <div class="body">Edges &amp; costs: Source→A(1), Source→B(3), Source→C(5); A→G(3); B→F(5); C→E(2); E→Dest(1). Find the optimal path, its total cost, and the number of nodes explored.</div>
+    <details><summary>▸ Show worked solution</summary>
+    <div class="ans">
+      Always pop the lowest <b>cumulative</b> cost:
+      <table><tr><th>Pop (cheapest)</th><th>Adds</th></tr>
+      <tr><td>(Source,0)</td><td>(A,1)(B,3)(C,5)</td></tr>
+      <tr><td>(A,1)</td><td>(G,4)</td></tr>
+      <tr><td>(B,3)</td><td>(F,8)</td></tr>
+      <tr><td>(G,4)</td><td>dead node</td></tr>
+      <tr><td>(C,5)</td><td>(E,7)</td></tr>
+      <tr><td>(E,7)</td><td>(Dest,8)</td></tr>
+      <tr><td>(Dest,8)</td><td>GOAL → stop</td></tr></table>
+      <div class="key"><b>Answer:</b> Path <b>Source→C→E→Dest</b>, cost <b>8</b> (5+2+1), <b>8 nodes</b> explored incl. goal. Note A/G looked cheap early but the cheapest <i>complete</i> path wins.</div>
+    </div></details>
+  </div>
+
+  <div class="q">
+    <div class="qh">Q3.2 — BFS and DFS paths from node 1</div>
+    <div class="body">Adjacency list: 1:{2,6}, 2:{1,3,4}, 3:{2}, 4:{2,5}, 5:{4,8}, 6:{1,7,9}, 7:{6,8}, 8:{5,7}, 9:{6}. Give the BFS traversal and the levels; then give a DFS traversal.</div>
+    <details><summary>▸ Show worked solution</summary>
+    <div class="ans">
+      <b>BFS</b> (FIFO queue, mark visited when enqueued): levels L0={1}, L1={2,6}, L2={3,4,7,9}, L3={5,8}.<br>
+      <span class="seq">BFS: 1 2 6 3 4 7 9 5 8</span><br>
+      <b>DFS</b> (go deep down one branch, then backtrack), choosing 2 before 6: 1→2→3(back)→4→5→8→7→6→9.<br>
+      <span class="seq">DFS: 1 2 3 4 5 8 7 6 9</span>
+      <div class="key">Exam rule: in <b>BFS you mark a node visited the moment it enters the queue</b>, not when popped. Order within a level/branch is your choice of direction.</div>
+    </div></details>
+  </div>
+
+  <!-- CH4 -->
+  <div class="ch">Chapter 4 — Informed Search (A*) <span class="tag t-do">DO</span></div>
+  <div class="how" style="margin:6px 0">THE GRAPH for both: edges S→a=1, a→b=1, a→d=3, a→e=8, b→c=1, e→d=1, d→G=2. Heuristics: S=6, a=5, b=6, c=7, d=2, e=1, G=0.</div>
+
+  <div class="q">
+    <div class="qh">Q4.1 — Run UCS, Greedy, and A* on the graph above</div>
+    <div class="body">For each algorithm give the path it returns and the true cost. Recall: UCS orders by g(n); Greedy by h(n); A* by f(n)=g(n)+h(n).</div>
+    <details><summary>▸ Show worked solution</summary>
+    <div class="ans">
+      <b>UCS</b> (by g): S(0)→a(1)→{b 2, d 4, e 9}; pop b(2)→c(3) dead; pop d(4)→G(6). → <b>S→a→d→G, cost 6.</b><br>
+      <b>Greedy</b> (by h): S(h6)→a(h5)→pick e(h1)→d(h2)→G(h0). → <b>S→a→e→d→G, cost 12</b> (chose the cost-8 edge — not optimal!).<br>
+      <b>A*</b> (by f=g+h): S f=6 → a f=1+5=6 → children b f=2+6=8, d f=4+2=6, e f=9+1=10; pop d(6)→G f=6+0=6. → <b>S→a→d→G, cost 6.</b>
+      <table><tr><th>Algo</th><th>Orders by</th><th>Path</th><th>Cost</th></tr>
+      <tr><td>UCS</td><td>g</td><td>S→a→d→G</td><td>6</td></tr>
+      <tr><td>Greedy</td><td>h</td><td>S→a→e→d→G</td><td>12 ✗</td></tr>
+      <tr><td>A*</td><td>g+h</td><td>S→a→d→G</td><td>6 ✓</td></tr></table>
+    </div></details>
+  </div>
+
+  <div class="q">
+    <div class="qh">Q4.2 — Is the heuristic admissible? Why does A* beat Greedy?</div>
+    <div class="body">Test admissibility (h(n) ≤ true cost h*(n) for all n), then explain why A* finds the optimum but Greedy doesn't.</div>
+    <details><summary>▸ Show worked solution</summary>
+    <div class="ans">
+      True costs to G: h*(G)=0, h*(d)=2, h*(e)=3 (e→d→G), h*(a)=5 (a→d→G), h*(S)=6, h*(b)=h*(c)=∞ (dead end). Compare with given h: every h(n) ≤ h*(n) → <b>heuristic is admissible</b> (it never overestimates).<br><br>
+      <b>A* optimal:</b> with an admissible h, A* is guaranteed least-cost. The cheap edge a→d gives d an f of 6; the expensive a→e gives e an f of 10, so A* expands d first → S→a→d→G (cost 6).<br>
+      <b>Greedy fails:</b> it looks at h only and ignores g, so at a it dives toward e (h=1) never noticing that edge costs 8 → suboptimal path costing 12. This is the <b>local-optimum trap</b>.
+      <div class="key">One-liner: <b>Greedy = h only</b> (fast, not optimal). <b>UCS = g only</b> (optimal, blind). <b>A* = g+h</b> (optimal &amp; complete when h is admissible).</div>
+    </div></details>
+  </div>
+
+  <!-- CH6 -->
+  <div class="ch">Chapter 6 — Reasoning / Probability <span class="tag t-do">DO ⚠️ the math chapter</span></div>
+  <div class="how" style="margin:6px 0">Memorize 5 formulas: marginal <code>P(x)=Σ&#8202;P(x,y)</code> · conditional <code>P(a|b)=P(a,b)/P(b)</code> · normalize <code>÷Z</code> · product <code>P(x,y)=P(y)P(x|y)</code> · Bayes <code>P(x|y)=P(y|x)P(x)/P(y)</code>.</div>
+
+  <div class="q">
+    <div class="qh">Q6.1 — Joint distribution → marginal, conditional, independence</div>
+    <div class="body">Joint P(T,W): hot/sun=0.4, hot/rain=0.1, cold/sun=0.2, cold/rain=0.3. (a) Find marginals P(T) and P(W). (b) Compute P(W=sun | T=cold). (c) Are T and W independent?</div>
+    <details><summary>▸ Show worked solution</summary>
+    <div class="ans">
+      <b>(a)</b> P(T=hot)=0.4+0.1=<b>0.5</b>, P(T=cold)=0.2+0.3=<b>0.5</b>; P(W=sun)=0.4+0.2=<b>0.6</b>, P(W=rain)=0.1+0.3=<b>0.4</b>.<br>
+      <b>(b)</b> P(W=sun|T=cold)=P(sun,cold)/P(cold)=0.2/0.5=<b>0.4</b>.<br>
+      <b>(c)</b> Test P(t,w)=P(t)·P(w): P(hot)·P(sun)=0.5×0.6=0.30, but joint=0.40. 0.30≠0.40 → <b>NOT independent (T ⊥̸ W)</b>.
+    </div></details>
+  </div>
+
+  <div class="q">
+    <div class="qh">Q6.2 — Bayes' rule (disease test)</div>
+    <div class="body">P(disease)=0.01, P(+|disease)=0.90, P(+|¬disease)=0.20. Patient tests positive. Find P(disease | +).</div>
+    <details><summary>▸ Show worked solution</summary>
+    <div class="ans">
+      <div class="formula">P(disease|+) = P(+|disease)·P(disease) / P(+)</div>
+      Denominator (total probability): P(+) = (0.90×0.01) + (0.20×0.99) = 0.009 + 0.198 = <b>0.207</b>.<br>
+      P(disease|+) = 0.009 / 0.207 ≈ <b>0.0435 (~4.35%)</b>.
+      <div class="key"><b>The gotcha:</b> even after a positive test, real chance is only ~4% — because the prior P(disease) is tiny. Always build P(+) by summing over both causes.</div>
+    </div></details>
+  </div>
+
+  <!-- CH9 -->
+  <div class="ch">Chapter 9 — Automated Planning <span class="tag t-do">DO (light)</span></div>
+
+  <div class="q">
+    <div class="qh">Q9.1 — Robot navigation: build the plan + trace states</div>
+    <div class="body">6×6 grid. Robot at (0,0); item at (2,3); delivery at (5,5); not holding. Operators: Move Up/Down/Left/Right (±1), Pick Up (at item cell), Drop Off (at delivery cell). Give the action sequence and the (position, holding) state after each step.</div>
+    <details><summary>▸ Show worked solution</summary>
+    <div class="ans">State = (position; holding?). Coordinates as (row,col).
+    <ol class="tight">
+      <li>Right→(0,1) · Right→(0,2) · Right→(0,3) — not holding</li>
+      <li>Down→(1,3) · Down→(2,3) — reach item</li>
+      <li><b>Pick Up</b> → ((2,3); <b>holding</b>) — precondition: robot at item cell</li>
+      <li>Down→(3,3)→(4,3)→(5,3) — holding</li>
+      <li>Right→(5,4)→(5,5) — at delivery</li>
+      <li><b>Drop Off</b> → ((5,5); delivered) — <b>GOAL</b></li>
+    </ol>
+      <div class="key">Key point: each state = <b>position AND holding-flag</b>. Pick Up needs robot co-located with item; Drop Off needs robot at delivery point. ~10 actions; other valid paths exist (same Manhattan length).</div>
+    </div></details>
+  </div>
+
+  <div class="q">
+    <div class="qh">Q9.2 — Blocks World (4 blocks): give the plan</div>
+    <div class="body">Start: A, B, C on table; D on top of C. Goal: stack A-on-B-on-D (D on table), C alone on table. Actions: Grab, Pickup, Put on table, Stack X on Y (block must be clear, hand empty).</div>
+    <details><summary>▸ Show worked solution</summary>
+    <div class="ans">D is the new base but sits on C → remove it first, then build bottom-up (D→B→A):
+    <ol class="tight">
+      <li>Grab D · Pickup D · <b>Put D on table</b> (now C is alone on table — already done)</li>
+      <li>Grab B · Pickup B · <b>Stack B on D</b></li>
+      <li>Grab A · Pickup A · <b>Stack A on B</b> → GOAL</li>
+    </ol>
+      <div class="key">Traps: (1) you must <b>unstack D from C first</b>; (2) build <b>bottom-up</b>; (3) it's <b>"Stack B on D"</b> — NOT "on C" (that wording belongs to the separate 3-block problem). 9 actions.</div>
+    </div></details>
+  </div>
+
+  <!-- ===================== KNOW ZONE ===================== -->
+  <div class="zone z-know">📖 KNOW CHAPTERS — read the answers out loud, recite from memory <small>(recall, not calculation)</small></div>
+
+  <!-- CH1 -->
+  <div class="ch">Chapter 1 — Introduction <span class="tag t-know">KNOW</span></div>
+  <div class="q know">
+    <div class="qh">Q1.1 — The 6 components of AI (Turing vs Total Turing)</div>
+    <div class="body">List the 6 disciplines, marking which 4 belong to the Turing Test and which 2 to the Total Turing Test.</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>Turing Test (4):</b> NLP (communicate), Knowledge Representation (store what it knows), Automated Reasoning (answer/draw conclusions), Machine Learning (adapt + detect patterns).<br>
+      <b>Total Turing Test (+2):</b> Computer Vision &amp; Speech Recognition (perceive the world), Robotics (manipulate objects/move). → "these six disciplines compose most of AI."
+    </div></details>
+  </div>
+  <div class="q know">
+    <div class="qh">Q1.2 — Why is the rational-agent approach better?</div>
+    <div class="body">Give the 2 advantages over the laws-of-thought approach (exact wording).</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>1. More general</b> — correct inference is just one of several possible mechanisms for achieving rationality.<br>
+      <b>2. More amenable to scientific development</b> — the standard of rationality is mathematically well-defined and completely general.
+    </div></details>
+  </div>
+
+  <!-- CH2 -->
+  <div class="ch">Chapter 2 — Intelligent Agents <span class="tag t-know">KNOW</span></div>
+  <div class="q know">
+    <div class="qh">Q2.1 — PEAS + classify the environment</div>
+    <div class="body">Write a full PEAS for an automated taxi, then classify its environment on all 5 dichotomies.</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>PEAS:</b> P = safe, fast, legal, comfortable, max profit; E = roads, traffic, pedestrians, weather; A = steering, accelerator, brake, signal, horn, display; S = cameras, radar, GPS, speedometer, accelerometer, mics.<br>
+      <b>Environment:</b> Partially observable · Multi-agent · Dynamic · Continuous · (typically) Unknown. <span class="key">Remember: Known≠Observable. Known = "do I know the rules?"; Observable = "can I see the state?"</span>
+    </div></details>
+  </div>
+  <div class="q know">
+    <div class="qh">Q2.2 — The 4 agent types + what each adds</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>1. Simple reflex</b> — acts on current percept only (condition-action rules). <b>2. Model-based reflex</b> — +internal state/model → handles partial observability. <b>3. Goal-based</b> — +explicit goal info → chooses goal-achieving actions. <b>4. Utility-based</b> — +utility function → picks the <i>best</i> way among options. (All can learn.)
+    </div></details>
+  </div>
+
+  <!-- CH5 -->
+  <div class="ch">Chapter 5 — Knowledge Representation <span class="tag t-know">KNOW + draw</span></div>
+  <div class="q know">
+    <div class="qh">Q5.1 — Draw a semantic network</div>
+    <div class="body">Express: Cat is-a Animal; Cat eat Fish; Fish is-a Animal; Jim is-a Person; Person is-a Animal; Jim like Susy; Jim like Cat; Susy is-a Cat; Susy like Fish.</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      Nodes: Cat, Animal, Fish, Jim, Person, Susy. Arcs (directed): Cat→Animal (is-a), Cat→Fish (eat), Fish→Animal (is-a), Jim→Person (is-a), Person→Animal (is-a), Jim→Susy (like), Jim→Cat (like), Susy→Cat (is-a), Susy→Fish (like). Put <b>Animal at top</b> (everything inherits up). Inference via is-a: Susy is-a Cat is-a Animal ⇒ Susy is an Animal (mention <b>IS-A inheritance</b> for full marks).
+    </div></details>
+  </div>
+  <div class="q know">
+    <div class="qh">Q5.2 — Frame representation (named-entity extraction)</div>
+    <div class="body">"Ahmad is a Computer Engineer, age 37, weight 70 kg, lives in London, UK." Give the frame.</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <table><tr><th>Slot</th><th>Value</th></tr><tr><td>Name</td><td>Ahmad</td></tr><tr><td>Profession</td><td>Computer Engineer</td></tr><tr><td>Age</td><td>37</td></tr><tr><td>Weight</td><td>70 kg</td></tr><tr><td>City</td><td>London</td></tr><tr><td>Country</td><td>UK</td></tr></table>
+      (A frame = record-like structure of slots + slot values; slot+value = a facet.)
+    </div></details>
+  </div>
+
+  <!-- CH7 -->
+  <div class="ch">Chapter 7 — Expert Systems <span class="tag t-know">KNOW</span></div>
+  <div class="q know">
+    <div class="qh">Q7.1 — Forward vs. backward chaining</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>Forward chaining = data-driven:</b> start from known facts, apply rules to infer new facts → predicts outcomes / what happens next (e.g. stock-market prediction). Moves facts→conclusion.<br>
+      <b>Backward chaining = goal-driven:</b> start from a hypothesis/goal, work backward to find supporting facts → diagnosis / cause-and-effect (e.g. stomach pain, blood cancer). Moves goal→facts.
+    </div></details>
+  </div>
+  <div class="q know">
+    <div class="qh">Q7.2 — Architecture + 7-phase diagnosis scenario</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>3 components:</b> User Interface; Inference Engine ("brain", applies rules to KB — deterministic or probabilistic); Knowledge Base (facts + rules, objects &amp; attributes).<br>
+      <b>7 phases</b> (patient: fever, sore throat, swollen lymph nodes): 1 Data Input (UI) → 2 Inference Engine (asks "difficulty swallowing?") → 3 Knowledge Base (candidates: strep throat, mono, tonsillitis) → 4 Rule-Based Reasoning ("if fever + swollen lymph nodes but NO difficulty swallowing → mononucleosis") → 5 Diagnosis (mono) → 6 Recommendations (rest, fluids, antivirals, more tests) → 7 Explanations (cites symptoms + rules used).
+    </div></details>
+  </div>
+
+  <!-- CH8 -->
+  <div class="ch">Chapter 8 — AI Stack &amp; Agentic AI <span class="tag t-know">KNOW</span></div>
+  <div class="q know">
+    <div class="qh">Q8.1 — Relationship: AI ⊃ ML ⊃ DL, + Generative AI</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      Nested subsets. <b>AI</b> = machines imitating human intelligence. <b>ML</b> = subset; algorithms learn from past data to predict on new data. <b>DL</b> = subset of ML; learns from complex data using neural networks. <b>Generative AI</b> = creates new content (text/audio/code/video/images); LLMs (GPT, Gemini) are examples.
+    </div></details>
+  </div>
+  <div class="q know">
+    <div class="qh">Q8.2 — 3 ML types + the agentic ladder</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>3 ML types:</b> Supervised (labeled data → predict/classify); Unsupervised (unlabeled → clustering/dimensionality reduction); Reinforcement (agent + environment + rewards/punishments).<br>
+      <b>5-stage ladder (increasing autonomy):</b> AI&amp;ML → Deep Learning → Gen AI → AI Agents (execute complex tasks autonomously: tool use, planning ReAct/CoT/ToT) → Agentic AI (automate whole processes: multi-agent, self-improving, long-term autonomy).
+    </div></details>
+  </div>
+
+  <!-- CH11 -->
+  <div class="ch">Chapter 11 — AI Ethics <span class="tag t-know">KNOW</span></div>
+  <div class="q know">
+    <div class="qh">Q11.1 — AI ethics vs machine ethics vs robot ethics + 7 areas</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>Ethics of AI</b> = part of ethics of technology specific to AI entities; covers (a) moral behavior of humans designing/using AI, and (b) <b>machine ethics</b> = moral behavior of artificial moral agents (AMAs) themselves. <b>Robot ethics</b> = morality of how humans design/build/use/treat robots.<br>
+      <b>7 key areas:</b> Bias &amp; Fairness · Privacy &amp; Security · Transparency &amp; Explainability · Accountability · Safety · Human Dignity · Social &amp; Environmental Impact.
+    </div></details>
+  </div>
+  <div class="q know">
+    <div class="qh">Q11.2 — Why is AI biased? + principles to fix it</div>
+    <details><summary>▸ Show answer</summary><div class="ans">
+      <b>Why:</b> biases from human makers + biased training data. Examples: Microsoft/IBM/Face++ detected white men's gender more accurately than darker-skinned men; Amazon's hiring tool preferred males (trained on 10 yrs of mostly-male data).<br>
+      <b>Fix with:</b> <b>Transparency/Explainability</b> (who trained it, what data, explain decisions to stakeholders); <b>Accountability</b> (responsibility + auditability + redress); <b>Safety</b> (don't exceed the legitimate aim, use risk assessment; safety-risk = unwanted harm vs security-risk = attack). Close with Chatfield (2020): fair, explainable, accountable, under <b>meaningful human control</b>.
+    </div></details>
+  </div>
+
+  <footer>You've got this. Solve the 8 DO problems first — that's the hard half. ✦</footer>
+</div>
+</body>
+</html>

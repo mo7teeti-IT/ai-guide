@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 — Intelligent Agents (Study Notes)</title>
+<style>
+  :root{
+    --purple:#7b2d8e; --red:#e8232a; --blue:#1aa3e8; --green:#7cc242; --orange:#e8821a;
+    --ink:#222; --muted:#666; --line:#e3e3e8; --bg:#faf7fc; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; line-height:1.55}
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 20px 90px}
+  header.top{background:linear-gradient(135deg,var(--purple),#a23fb8); color:#fff; border-radius:16px; padding:26px 28px; margin-bottom:18px; box-shadow:0 6px 22px rgba(123,45,142,.25)}
+  header.top h1{margin:0 0 6px; font-size:30px}
+  header.top p{margin:0; opacity:.9; font-size:14px}
+  .legend{font-size:12.5px; color:var(--muted); margin:6px 0 18px}
+  .toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 20px; margin-bottom:10px}
+  .toc b{color:var(--purple)}
+  .toc a{color:var(--ink); text-decoration:none; font-size:13.5px}
+  .toc a:hover{color:var(--purple); text-decoration:underline}
+  .toc ol{margin:8px 0 0; padding-left:22px; columns:2; column-gap:30px}
+  .toc li{margin:3px 0}
+  h2{color:var(--purple); font-size:21px; margin:36px 0 14px; padding-bottom:8px; border-bottom:3px solid var(--purple); display:flex; align-items:center; gap:10px; scroll-margin-top:14px}
+  h2 .num{background:var(--purple); color:#fff; border-radius:9px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none}
+  h3{color:var(--purple); font-size:16.5px; margin:20px 0 8px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin:12px 0; box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  .term{color:var(--purple); font-weight:700}
+  .sci{background:#fff3cd; border-bottom:2px solid #f0c040; padding:0 3px; border-radius:3px; font-weight:600}
+  dl{margin:0}
+  dt{font-weight:700; color:var(--red); margin-top:14px}
+  dt:first-child{margin-top:0}
+  dd{margin:3px 0 0 0}
+  .plain{display:block; font-size:13px; color:#3a7a1d; background:#f3faec; border-left:3px solid var(--green); padding:6px 10px; border-radius:6px; margin-top:5px}
+  .plain b{color:#3a7a1d}
+  .keybox{border-left:5px solid var(--blue); background:#eef7fd; padding:12px 16px; border-radius:8px; margin:14px 0; font-size:14.5px}
+  .keybox b{color:#1278b0}
+  .warn{border-left:5px solid var(--orange); background:#fff6ec; padding:12px 16px; border-radius:8px; margin:14px 0; font-size:14px}
+  .warn b{color:var(--orange)}
+  code{background:#f3eef6; border:1px solid #e3d6ea; border-radius:5px; padding:1px 6px; font-family:"Consolas",monospace; font-size:13px; color:#6a2080}
+  pre{background:#2d2235; color:#f0e9f5; border-radius:10px; padding:14px 16px; overflow-x:auto; font-family:"Consolas",monospace; font-size:13px; line-height:1.5}
+  pre .kw{color:#ff9ed8} pre .lit{color:#9edcff} pre .cm{color:#a99}
+  /* equation */
+  .eq{text-align:center; font-size:22px; font-weight:700; color:var(--purple); background:#faf2fc; border:2px dashed var(--purple); border-radius:12px; padding:16px; margin:8px 0}
+  /* loop diagram */
+  .loop{display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap; margin:8px 0}
+  .node{border-radius:12px; padding:14px 18px; font-weight:700; text-align:center; min-width:120px}
+  .n-agent{background:#eef7fd; border:2px solid var(--blue); color:#1278b0}
+  .n-env{background:#f3faec; border:2px solid var(--green); color:#3a7a1d}
+  .conn{display:flex; flex-direction:column; align-items:center; min-width:150px; color:var(--muted); font-size:12.5px; font-weight:600}
+  .conn .a{font-size:18px; line-height:1}
+  .conn .top{color:var(--blue)} .conn .bot{color:var(--green)}
+  /* PEAS table */
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:13.5px}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+  th{background:var(--purple); color:#fff; font-weight:600}
+  tr:nth-child(even) td{background:#faf7fc}
+  .peas-acr{font-size:13px; color:var(--muted); margin-top:6px}
+  .peas-acr b{color:var(--purple)}
+  /* env dichotomy cards */
+  .dich{display:flex; gap:12px; flex-wrap:wrap}
+  .dich .d{flex:1 1 300px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 15px; border-top:4px solid var(--blue)}
+  .dich .d h4{margin:0 0 6px; color:var(--purple); font-size:15px}
+  .dich .d .ex{font-size:12.5px; color:var(--muted); margin-top:6px}
+  /* agent type progression */
+  .types{counter-reset:t}
+  .atype{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin:14px 0; position:relative; border-left:6px solid var(--purple)}
+  .atype.t1{border-left-color:var(--blue)} .atype.t2{border-left-color:var(--green)}
+  .atype.t3{border-left-color:var(--orange)} .atype.t4{border-left-color:var(--red)}
+  .atype h3{margin:0 0 4px; display:flex; align-items:center; gap:10px}
+  .atype .tag{font-size:11px; font-weight:700; color:#fff; background:var(--purple); border-radius:20px; padding:3px 10px}
+  .t1 .tag{background:var(--blue)} .t2 .tag{background:var(--green)} .t3 .tag{background:var(--orange)} .t4 .tag{background:var(--red)}
+  .builds{font-size:12.5px; font-style:italic; color:var(--muted); margin:2px 0 10px}
+  .twocol{display:flex; gap:16px; flex-wrap:wrap}
+  .twocol > div{flex:1 1 280px}
+  .mini{background:#f7f4fa; border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:12.5px; margin:6px 0}
+  .mini b{color:var(--purple)}
+  ul.tight{margin:6px 0; padding-left:20px} ul.tight li{margin:4px 0}
+  .qa{background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 20px; margin:12px 0}
+  .qa summary{cursor:pointer; font-weight:700; color:var(--purple); padding:10px 0; font-size:15px}
+  .qa summary::marker{color:var(--red)}
+  .qa[open] summary{border-bottom:1px solid var(--line); margin-bottom:10px}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:40px}
+  .flowmini{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; font-weight:600; margin:8px 0}
+  .flowmini .step{background:#faf2fc; border:1px solid #e3d6ea; border-radius:8px; padding:6px 11px; color:var(--purple)}
+  .flowmini .ar{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Chapter 2 — Intelligent Agents</h1>
+    <p>Foundation of Artificial Intelligence · Russell &amp; Norvig (4th ed.) · Full study notes</p>
+  </header>
+  <p class="legend">
+    <span class="sci">yellow</span> = exact term from the slides ·
+    <span style="color:#3a7a1d;font-weight:600">green box</span> = plain-English explanation of jargon (added for you) ·
+    <span style="color:#1278b0;font-weight:600">blue box</span> = key exam point.
+  </p>
+
+  <div class="toc">
+    <b>Jump to:</b>
+    <ol>
+      <li><a href="#s1">Agents &amp; Environments (core terms)</a></li>
+      <li><a href="#s2">Agent Function vs Agent Program</a></li>
+      <li><a href="#s3">Vacuum-Cleaner Example</a></li>
+      <li><a href="#s4">Rationality &amp; Performance Measure</a></li>
+      <li><a href="#s5">Learning &amp; Autonomy</a></li>
+      <li><a href="#s6">Task Environment (PEAS)</a></li>
+      <li><a href="#s7">Properties of Environments</a></li>
+      <li><a href="#s8">Structure of Agents</a></li>
+      <li><a href="#s9">The 4 Types of Agents</a></li>
+      <li><a href="#s10">Discussion Questions (answered)</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <h2 id="s1"><span class="num">1</span>Agents &amp; Environments — Core Terms</h2>
+  <div class="card">
+    <p style="margin-top:0">The whole chapter is built on these terms. Memorize all of them — Q1 of the discussion sheet literally asks you to define them.</p>
+    <dl>
+      <dt>Agent</dt>
+      <dd>Anything that can be viewed as <span class="sci">perceiving its environment through sensors</span> and <span class="sci">acting upon that environment through actuators</span>.
+        <span class="plain"><b>In plain words:</b> something that senses the world and then does things to it. Could be a robot, a program, or even a human.</span>
+      </dd>
+      <dt>Environment</dt>
+      <dd><span class="sci">Everything in the world that surrounds the agent, but is not a part of the agent itself.</span></dd>
+      <dt>Sensor</dt>
+      <dd>The part the agent uses to <b>perceive</b> the environment (input).
+        <span class="plain"><b>Examples:</b> camera, microphone, GPS — for a human: eyes, ears.</span>
+      </dd>
+      <dt>Actuator</dt>
+      <dd>The part the agent uses to <b>act on</b> the environment (output).
+        <span class="plain"><b>Examples:</b> wheels, steering, a display, a robot arm — for a human: hands, legs, voice. (The diagram on slide 18 also calls these <b>effectors</b>.)</span>
+      </dd>
+      <dt>Percept</dt>
+      <dd>The content an agent's sensors are perceiving <b>at one given moment</b> (a single input).</dd>
+      <dt>Percept Sequence</dt>
+      <dd>The <span class="sci">complete history of everything the agent has ever perceived</span>.
+        <span class="plain"><b>Why it matters:</b> in principle an agent's choice of action can depend on its <i>entire</i> percept history, not just the latest percept.</span>
+      </dd>
+    </dl>
+
+    <h3>The Agent–Environment loop</h3>
+    <div class="loop">
+      <div class="node n-agent">AGENT<br><span style="font-weight:400;font-size:12px">(sensors + ? + actuators)</span></div>
+      <div class="conn">
+        <span class="top">percepts ▶</span><span class="a">↔</span><span class="bot">◀ actions</span>
+      </div>
+      <div class="node n-env">ENVIRONMENT</div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);text-align:center;margin:4px 0 0">Sensors take in <b>percepts</b> → the agent decides → actuators send out <b>actions</b> → the environment changes → repeat.</p>
+  </div>
+
+  <!-- 2 -->
+  <h2 id="s2"><span class="num">2</span>Agent Function vs Agent Program</h2>
+  <div class="card">
+    <p style="margin-top:0">These two sound alike but the exam loves to test the difference. Keep them <b>distinct</b>.</p>
+    <div class="twocol">
+      <div>
+        <h3 style="color:var(--blue)">Agent Function</h3>
+        <ul class="tight">
+          <li>The <span class="sci">abstract mathematical description</span> that <span class="sci">maps any given percept sequence to an action</span>.</li>
+          <li>An <span class="sci">external characterization</span> — describes behavior from the outside (a big input→output table).</li>
+          <li>Could be drawn as a table; for most agents this table is <span class="sci">very large — infinite</span>, unless we bound the percept-sequence length.</li>
+        </ul>
+        <div class="plain"><b>Think:</b> the <i>"what"</i> — a lookup table of "for this history, do that."</div>
+      </div>
+      <div>
+        <h3 style="color:var(--green)">Agent Program</h3>
+        <ul class="tight">
+          <li>The <span class="sci">concrete implementation</span> of the agent function, <span class="sci">running within some physical system</span>.</li>
+          <li>It is the actual <b>code</b> that takes the current percept and returns an action.</li>
+        </ul>
+        <div class="plain"><b>Think:</b> the <i>"how"</i> — the real program/code that produces the behavior.</div>
+      </div>
+    </div>
+    <div class="keybox"><b>One-liner:</b> agent function = abstract math (what to do); agent program = concrete code (how it's done). The function is the design on paper; the program runs on a machine.</div>
+  </div>
+
+  <!-- 3 -->
+  <h2 id="s3"><span class="num">3</span>A Simple Example — The Vacuum-Cleaner World</h2>
+  <div class="card">
+    <p style="margin-top:0">Two squares, <b>A</b> (left) and <b>B</b> (right). The vacuum agent <b>perceives</b> which square it is in and whether there is dirt. <b>Possible actions:</b> move <i>Right</i>, move <i>Left</i>, <i>Suck</i> up dirt, or do <i>nothing</i>.</p>
+    <p><b>The simple agent function:</b> <i>if the current square is dirty, then Suck; otherwise, move to the other square.</i></p>
+    <h3>Agent-function pseudocode (from the slides)</h3>
+<pre><span class="kw">function</span> VACUUM-AGENT([location, status]) <span class="kw">returns</span> an action
+   <span class="kw">if</span> status = <span class="lit">Dirty</span>      <span class="kw">then return</span> <span class="lit">Suck</span>
+   <span class="kw">else if</span> location = <span class="lit">A</span>  <span class="kw">then return</span> <span class="lit">Right</span>
+   <span class="kw">else if</span> location = <span class="lit">B</span>  <span class="kw">then return</span> <span class="lit">Left</span></pre>
+    <h3>The same thing as a table (partial)</h3>
+    <table>
+      <tr><th>Percept sequence</th><th>Action</th></tr>
+      <tr><td>[A, Clean]</td><td>Right</td></tr>
+      <tr><td>[A, Dirty]</td><td>Suck</td></tr>
+      <tr><td>[B, Clean]</td><td>Left</td></tr>
+      <tr><td>[B, Dirty]</td><td>Suck</td></tr>
+      <tr><td>[A, Clean], [A, Clean]</td><td>Right</td></tr>
+      <tr><td>[A, Clean], [A, Dirty]</td><td>Suck</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:0">This table is the <b>agent function</b> written out. It is <b>unbounded (infinite)</b> unless we limit how long the percept sequences can get — which is exactly why we write a short <b>program</b> instead of an infinite table.</p>
+  </div>
+
+  <!-- 4 -->
+  <h2 id="s4"><span class="num">4</span>Good Behavior: Rationality &amp; Performance Measure</h2>
+  <div class="card">
+    <dt style="color:var(--red);font-weight:700">Rational Agent (informal)</dt>
+    <p style="margin:3px 0 14px"><span class="sci">A rational agent is one that does the right thing.</span> But "what is the right thing?" is answered by three sub-ideas: <b>performance measure</b>, <b>rationality</b>, and <b>learning &amp; autonomy</b>.</p>
+
+    <h3>Performance Measure</h3>
+    <ul class="tight">
+      <li>We <span class="sci">evaluate an agent's behavior by its consequences</span>. The agent's actions push the environment through <span class="sci">a sequence of states</span>; if that sequence is <b>desirable</b>, the agent performed well.</li>
+      <li>A <span class="sci">performance measure</span> = the criterion that <b>evaluates any given sequence of environment states</b>.
+        <span class="plain"><b>Plain version:</b> the scorecard. It measures <i>how good</i> the results were — and it's about the <i>state of the world</i>, not the agent's opinion of itself.</span>
+      </li>
+    </ul>
+    <div class="warn"><b>Golden rule (exam favorite):</b> design the performance measure according to <b>what you actually want achieved in the environment</b>, NOT according to how you think the agent should behave.<br>
+    <span style="font-size:13px">Why: if you reward the vacuum for "amount of dirt cleaned," a rational agent could clean dirt, dump it, and clean it again forever to rack up points. "What you ask for is what you get."</span></div>
+
+    <h3>Rationality — depends on FOUR things</h3>
+    <p style="margin:0 0 6px">What is rational <b>at any given time</b> depends on:</p>
+    <table>
+      <tr><th>#</th><th>Factor</th><th>Plain meaning</th></tr>
+      <tr><td>1</td><td>The <b>performance measure</b> that defines the criterion of success</td><td>The goal/scorecard</td></tr>
+      <tr><td>2</td><td>The agent's <b>prior knowledge</b> of the environment</td><td>What it already knows</td></tr>
+      <tr><td>3</td><td>The <b>actions</b> the agent can perform</td><td>What it's able to do</td></tr>
+      <tr><td>4</td><td>The agent's <b>percept sequence to date</b></td><td>What it has seen so far</td></tr>
+    </table>
+
+    <div class="keybox"><b>Definition of a rational agent (memorize):</b><br>
+    <span class="sci">For each possible percept sequence, a rational agent should select an action that is expected to maximize its performance measure, given the evidence provided by the percept sequence and whatever built-in knowledge the agent has.</span><br>
+    <span style="font-size:13px">Short form: <b>Rationality maximizes the <i>expected</i> performance</b> (not necessarily the perfect/actual outcome — just the best bet given what it knows).</span></div>
+  </div>
+
+  <!-- 5 -->
+  <h2 id="s5"><span class="num">5</span>Learning &amp; Autonomy</h2>
+  <div class="card">
+    <div class="twocol">
+      <div>
+        <h3 style="color:var(--green)">Learning</h3>
+        <ul class="tight">
+          <li>A rational agent must <b>not only gather information</b> but also <span class="sci">learn as much as possible from what it perceives</span>.</li>
+          <li>Prior knowledge can be <b>modified and augmented</b> as the agent gains experience.</li>
+          <li>Extreme case: the environment is <span class="sci">completely known a priori and completely predictable</span> — then no learning is needed.
+            <span class="plain"><b>"a priori"</b> = known beforehand, from the start.</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--orange)">Autonomy</h3>
+        <ul class="tight">
+          <li>If an agent relies on its <span class="sci">designer's prior knowledge</span> rather than its own percepts and learning, we say it <span class="sci">lacks autonomy</span>.</li>
+          <li>A rational agent <b>should be autonomous</b> — it should <span class="sci">learn what it can to compensate for partial or incorrect prior knowledge</span>.</li>
+        </ul>
+        <div class="plain"><b>Plain version:</b> autonomy = relying on what <i>you</i> learn, not just on what your maker pre-programmed. The more it figures out for itself, the more autonomous it is.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <h2 id="s6"><span class="num">6</span>Specifying the Task Environment — PEAS</h2>
+  <div class="card">
+    <p style="margin-top:0">To build any rational agent, you first specify its <span class="sci">task environment</span> = the performance measure + environment + actuators + sensors, grouped together.</p>
+    <div class="eq">PEAS = Performance · Environment · Actuators · Sensors</div>
+    <p class="peas-acr"><b>P</b>erformance measure &nbsp;·&nbsp; <b>E</b>nvironment &nbsp;·&nbsp; <b>A</b>ctuators &nbsp;·&nbsp; <b>S</b>ensors</p>
+    <div class="keybox"><b>Key rule:</b> In designing an agent, the <b>first step must always be to specify the task environment (PEAS) as fully as possible.</b></div>
+
+    <h3>Worked example — Automated Taxi Driver (from slides)</h3>
+    <table>
+      <tr><th>Agent Type</th><th>Performance Measure</th><th>Environment</th><th>Actuators</th><th>Sensors</th></tr>
+      <tr>
+        <td>Taxi driver</td>
+        <td>Safe, fast, legal, comfortable trip, maximize profits, minimize impact on other road users</td>
+        <td>Roads, other traffic, police, pedestrians, customers, weather</td>
+        <td>Steering, accelerator, brake, signal, horn, display, speech</td>
+        <td>Cameras, radar, speedometer, GPS, engine sensors, accelerometer, microphones, touchscreen</td>
+      </tr>
+    </table>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:0">The other two PEAS tables (Medical Diagnosis, English Tutor) are worked out in the <a href="#s10" style="color:var(--purple)">Discussion Questions</a> section below — they're asked in Q2.</p>
+  </div>
+
+  <!-- 7 -->
+  <h2 id="s7"><span class="num">7</span>Properties / Features of Environments</h2>
+  <div class="card">
+    <p style="margin-top:0">Per Russell &amp; Norvig, every environment can be classified along <b>5 dichotomies</b> (each is "X vs. its opposite"). Expect a question that gives a scenario and asks you to classify it.</p>
+    <div class="dich">
+      <div class="d">
+        <h4>1. Fully Observable vs. Partially Observable</h4>
+        <b>Fully observable:</b> the sensors give access to the <span class="sci">complete state of the environment</span> at each moment (or at least everything <i>relevant</i> to the action choice).<br>
+        <b>Partially observable:</b> sensors are <span class="sci">noisy/inaccurate</span> or parts of the state are <span class="sci">simply missing</span> from sensor data.
+        <div class="ex"><b>Ex:</b> Chess board = fully observable. Self-driving car (can't see around corners) = partially observable.</div>
+      </div>
+      <div class="d" style="border-top-color:var(--green)">
+        <h4>2. Single-Agent vs. Multi-Agent</h4>
+        <b>Single-agent:</b> the agent operates by itself.<br>
+        <b>Multi-agent:</b> other agents are involved (esp. competing).
+        <div class="ex"><b>Ex:</b> Solving a crossword alone = single-agent. Playing chess (two players) = multi-agent.</div>
+      </div>
+      <div class="d" style="border-top-color:var(--orange)">
+        <h4>3. Static vs. Dynamic</h4>
+        <b>Dynamic:</b> the environment <span class="sci">can change while the agent is deliberating</span>.<br>
+        <b>Static:</b> it doesn't change while the agent thinks — easier, because the agent needn't watch the world while deciding, nor worry about passage of time.
+        <div class="ex"><b>Ex:</b> Crossword = static. Taxi driving = dynamic (traffic keeps moving).</div>
+      </div>
+      <div class="d" style="border-top-color:var(--red)">
+        <h4>4. Discrete vs. Continuous</h4>
+        Applies to the <span class="sci">state, time, percepts, and actions</span>.<br>
+        <b>Discrete:</b> finite/distinct set of states &amp; actions.<br>
+        <b>Continuous:</b> values sweep smoothly through a range.
+        <div class="ex"><b>Ex:</b> Chess = discrete states/actions. Taxi driving = continuous-state &amp; continuous-time (speed, location, steering angles vary smoothly).</div>
+      </div>
+      <div class="d" style="border-top-color:var(--purple)">
+        <h4>5. Known vs. Unknown</h4>
+        Refers NOT to the environment itself but to the <span class="sci">agent's (or designer's) state of knowledge about the "laws of physics"</span> of the environment.<br>
+        <b>Known:</b> outcomes (or outcome probabilities) for all actions are given.<br>
+        <b>Unknown:</b> the agent must <span class="sci">learn how it works</span> to make good decisions.
+        <div class="ex"><b>Careful:</b> Known ≠ Observable. Known = "do I know the rules?"; Observable = "can I see the current state?"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <h2 id="s8"><span class="num">8</span>The Structure of Agents</h2>
+  <div class="card">
+    <p style="margin-top:0">The job of AI is to design the <b>agent program</b> that implements the agent function. The program runs on a computing device with physical sensors &amp; actuators, called the <span class="sci">agent architecture</span>.</p>
+    <div class="eq">agent = architecture + program</div>
+    <div class="plain" style="max-width:none"><b>Reading it:</b> <b>architecture</b> = the hardware/machine it runs on (sensors, actuators, CPU). <b>program</b> = the code/logic. Together they make the working agent.</div>
+    <h3>Agent program skeleton</h3>
+    <p style="margin:0 0 6px">Every agent program has the same shape: <span class="sci">take the current percept from the sensors → return an action to the actuators.</span> The simplest (impractical) version is the <b>table-driven agent</b>:</p>
+<pre><span class="kw">function</span> TABLE-DRIVEN-AGENT(percept) <span class="kw">returns</span> an action
+   <span class="kw">persistent</span>: percepts, a sequence, initially empty
+                table, a table of actions indexed by percept sequences
+   append percept to the end of percepts
+   action ← LOOKUP(percepts, table)
+   <span class="kw">return</span> action</pre>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:0">It keeps the <b>whole percept sequence</b> in memory and looks the action up in a table. Conceptually correct, but the table would be impossibly huge — which motivates the four smarter agent types below.</p>
+  </div>
+
+  <!-- 9 -->
+  <h2 id="s9"><span class="num">9</span>The 4 Types of AI Agents</h2>
+  <p style="font-size:14px;color:var(--muted);margin:0 0 4px">These are <b>four basic kinds</b> that underlie almost all intelligent systems. Crucially, <b>each one builds on the previous</b> — picture them as increasing in capability. <b>All four can improve through learning.</b></p>
+  <div class="flowmini">
+    <span class="step">1. Simple Reflex</span><span class="ar">→ +memory →</span>
+    <span class="step">2. Model-Based Reflex</span><span class="ar">→ +goal →</span>
+    <span class="step">3. Goal-Based</span><span class="ar">→ +utility →</span>
+    <span class="step">4. Utility-Based</span>
+  </div>
+
+  <div class="types">
+    <!-- type 1 -->
+    <div class="atype t1">
+      <h3><span class="tag">Type 1</span> Simple Reflex Agents</h3>
+      <div class="builds">The simplest agent. No memory.</div>
+      <div class="twocol">
+        <div>
+          <ul class="tight">
+            <li>Selects actions on the basis of the <span class="sci">current percept only</span>, <span class="sci">ignoring the rest of the percept history</span>.</li>
+            <li>Works using <span class="sci">condition–action rules</span> ("<b>if</b> condition <b>then</b> action").</li>
+            <li>Only succeeds in a <span class="sci">fully observable environment</span>.</li>
+          </ul>
+          <div class="plain"><b>Why:</b> with no memory, if it can't see everything relevant <i>right now</i>, it can't act correctly.</div>
+        </div>
+        <div>
+          <div class="mini"><b>Internal flow:</b> Sensors → "What the world is like now" → match <b>Condition-action rules</b> → "What action I should do now" → Actuators.</div>
+          <div class="mini"><b>Example:</b> the vacuum agent — decision based only on current location + whether it's dirty.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- type 2 -->
+    <div class="atype t2">
+      <h3><span class="tag">Type 2</span> Model-Based Reflex Agents</h3>
+      <div class="builds">= Simple Reflex + an internal memory of the world.</div>
+      <div class="twocol">
+        <div>
+          <ul class="tight">
+            <li>Handles <b>partial observability</b> by <span class="sci">keeping track of the part of the world it can't see now</span>.</li>
+            <li>Maintains an <span class="sci">internal state</span> that depends on the <span class="sci">percept history</span> and reflects unobserved aspects of the current state.</li>
+            <li>Can work in a <span class="sci">partially observable environment</span> and track the situation.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="mini"><b>Two important factors:</b><br>
+          • <b>Model</b> = knowledge about <i>"how things happen in the world."</i><br>
+          • <b>Internal State</b> = representation of the current state, based on percept history.</div>
+          <div class="mini"><b>Updating the state needs to know:</b><br>① How the world evolves (on its own) &nbsp; ② How the agent's own actions affect the world.</div>
+          <div class="mini"><b>Example:</b> changing lanes — must remember where cars are even when not currently visible.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- type 3 -->
+    <div class="atype t3">
+      <h3><span class="tag">Type 3</span> Goal-Based Agents</h3>
+      <div class="builds">= Model-Based + explicit goal information.</div>
+      <div class="twocol">
+        <div>
+          <ul class="tight">
+            <li>Knowing the current state isn't always enough to decide what to do — the agent also needs <span class="sci">goal information describing desirable situations</span>.</li>
+            <li>Combines the model with the goal to <span class="sci">choose actions that achieve the goal</span>.</li>
+            <li>Considers the future: <i>"What will it be like if I do action A?"</i></li>
+          </ul>
+        </div>
+        <div>
+          <div class="mini"><b>Trade-off:</b> appears <b>less efficient</b> than reflex agents, but is <b>more flexible</b> — its knowledge is <span class="sci">represented explicitly and can be modified</span> (just change the goal to change behavior).</div>
+          <div class="mini"><b>Example:</b> at a junction, taxi turns left/right/straight depending on its <b>destination</b> (the goal).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- type 4 -->
+    <div class="atype t4">
+      <h3><span class="tag">Type 4</span> Utility-Based Agents</h3>
+      <div class="builds">= Goal-Based + a utility (quality) measure to pick the BEST way.</div>
+      <div class="twocol">
+        <div>
+          <ul class="tight">
+            <li>Goals alone are <b>not enough</b> for high-quality behavior — many action sequences reach the goal, but some are <span class="sci">quicker, safer, more reliable, or cheaper</span>.</li>
+            <li>The word <span class="sci">"utility" = "the quality of being useful."</span></li>
+            <li>Acts on not only the goal <span class="sci">but also the best way to achieve it</span>.</li>
+            <li>Useful when there are <span class="sci">multiple possible alternatives</span> and the agent must choose the <b>best action</b>.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="mini"><b>Utility function</b> = an <span class="sci">internalization of the performance measure</span>. If the internal utility function agrees with the external performance measure, an agent maximizing utility <b>is rational</b> by that measure.</div>
+          <div class="mini"><b>Internal flow adds:</b> <i>"How happy will I be in such a state?"</i> (the Utility box) before choosing the action.</div>
+          <div class="mini"><b>Example:</b> taxi picks the route that's fastest/safest/cheapest, not just <i>any</i> route to the destination.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <h2 id="s10"><span class="num">10</span>Discussion Questions — Answered</h2>
+  <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">These are the exact questions on the chapter-2 sheet. Click each to expand.</p>
+
+  <details class="qa" open>
+    <summary>Q1 — Define: Agent, Environment, Sensor, Actuator, Percept, Agent Function, Agent Program</summary>
+    <ul class="tight">
+      <li><b>Agent:</b> anything that perceives its environment through sensors and acts on it through actuators.</li>
+      <li><b>Environment:</b> everything surrounding the agent that is not part of the agent itself.</li>
+      <li><b>Sensor:</b> the device/part used to perceive the environment (input).</li>
+      <li><b>Actuator:</b> the device/part used to act on the environment (output; also called effector).</li>
+      <li><b>Percept:</b> the perceptual input at a single moment in time.</li>
+      <li><b>Agent Function:</b> the abstract mapping from <i>any percept sequence</i> to an action (the "what," external view).</li>
+      <li><b>Agent Program:</b> the concrete implementation of that function, running on the architecture (the "how," internal view).</li>
+    </ul>
+  </details>
+
+  <details class="qa">
+    <summary>Q2 — PEAS for: Automated Taxi · Medical Diagnosis · English Tutor</summary>
+    <p style="font-size:13px;color:var(--muted);margin:6px 0">Taxi is given in the slides; the other two are the standard textbook answers — phrased so you can reproduce them.</p>
+    <table>
+      <tr><th>Agent</th><th>P — Performance</th><th>E — Environment</th><th>A — Actuators</th><th>S — Sensors</th></tr>
+      <tr>
+        <td><b>Automated Taxi</b></td>
+        <td>Safe, fast, legal, comfortable, maximize profit, minimize impact on others</td>
+        <td>Roads, traffic, police, pedestrians, customers, weather</td>
+        <td>Steering, accelerator, brake, signal, horn, display, speech</td>
+        <td>Cameras, radar, speedometer, GPS, engine sensors, accelerometer, mics, touchscreen</td>
+      </tr>
+      <tr>
+        <td><b>Medical Diagnosis System</b></td>
+        <td>Healthy patient, minimize costs, correct diagnosis</td>
+        <td>Patient, hospital, medical staff</td>
+        <td>Display of questions, tests, diagnoses, treatments, referrals</td>
+        <td>Keyboard/entry of symptoms, findings, patient's answers</td>
+      </tr>
+      <tr>
+        <td><b>Interactive English Tutor</b></td>
+        <td>Maximize student's score on test / improvement</td>
+        <td>Set of students, the testing agency</td>
+        <td>Display of exercises, suggestions, corrections</td>
+        <td>Keyboard entry (student's typed answers)</td>
+      </tr>
+    </table>
+  </details>
+
+  <details class="qa">
+    <summary>Q3 — What are the properties of task environments?</summary>
+    <p style="margin:6px 0">The 5 dichotomies (see <a href="#s7" style="color:var(--purple)">section 7</a>):</p>
+    <ol class="tight">
+      <li>Fully Observable vs. Partially Observable</li>
+      <li>Single-Agent vs. Multi-Agent</li>
+      <li>Static vs. Dynamic</li>
+      <li>Discrete vs. Continuous</li>
+      <li>Known vs. Unknown</li>
+    </ol>
+  </details>
+
+  <details class="qa">
+    <summary>Q4 — What are the four kinds of agent programs?</summary>
+    <ol class="tight">
+      <li><b>Simple Reflex Agents</b> — act on current percept only (condition-action rules).</li>
+      <li><b>Model-Based Reflex Agents</b> — keep internal state/model for partial observability.</li>
+      <li><b>Goal-Based Agents</b> — use explicit goal info to choose goal-achieving actions.</li>
+      <li><b>Utility-Based Agents</b> — maximize a utility function to pick the <i>best</i> way.</li>
+    </ol>
+  </details>
+
+  <details class="qa">
+    <summary>Q5 — What is a utility-based agent?</summary>
+    <p style="margin:6px 0">An agent that acts based on <b>not only the goal but also the best way to achieve it</b>, because goals alone don't guarantee high-quality behavior. It uses a <b>utility function</b> ("quality of being useful") — an internalization of the performance measure — to compare multiple alternatives and choose the action that maximizes expected utility (e.g. the route that is quicker/safer/cheaper, not just any route that reaches the destination). If its utility function agrees with the external performance measure, maximizing utility makes it rational.</p>
+  </details>
+
+  <footer>Ch.2 Intelligent Agents · Dr. Amani Yousef Owda · good luck on the exam ✦</footer>
+
+</div>
+</body>
+</html>

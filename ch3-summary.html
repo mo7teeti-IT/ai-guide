@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3 — Uninformed Search (Study Notes)</title>
+<style>
+  :root{
+    --purple:#7b2d8e; --red:#e8232a; --blue:#1aa3e8; --green:#7cc242; --orange:#e8821a; --pink:#c2185b;
+    --ink:#222; --muted:#666; --line:#e3e3e8; --bg:#faf7fc; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; line-height:1.55}
+  .wrap{max-width:1060px; margin:0 auto; padding:28px 20px 90px}
+  header.top{background:linear-gradient(135deg,var(--purple),#a23fb8); color:#fff; border-radius:16px; padding:26px 28px; margin-bottom:18px; box-shadow:0 6px 22px rgba(123,45,142,.25)}
+  header.top h1{margin:0 0 6px; font-size:30px}
+  header.top p{margin:0; opacity:.9; font-size:14px}
+  .legend{font-size:12.5px; color:var(--muted); margin:6px 0 18px}
+  .toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 20px; margin-bottom:10px}
+  .toc b{color:var(--purple)}
+  .toc a{color:var(--ink); text-decoration:none; font-size:13.5px}
+  .toc a:hover{color:var(--purple); text-decoration:underline}
+  .toc ol{margin:8px 0 0; padding-left:22px; columns:2; column-gap:30px}
+  .toc li{margin:3px 0}
+  /* Zone banner — tells you WHICH source file the section comes from */
+  .zone{border-radius:14px; padding:10px 18px; margin:34px 0 6px; color:#fff; font-weight:700; font-size:15px; letter-spacing:.3px; display:flex; align-items:center; gap:10px}
+  .zone small{font-weight:400; opacity:.92; font-size:12px}
+  .z-concepts{background:linear-gradient(90deg,#7b2d8e,#a23fb8)}
+  .z-demos{background:linear-gradient(90deg,#1278b0,#1aa3e8)}
+  .z-examples{background:linear-gradient(90deg,#3a7a1d,#7cc242)}
+  .z-questions{background:linear-gradient(90deg,#b8431a,#e8821a)}
+  h2{color:var(--purple); font-size:20px; margin:26px 0 12px; padding-bottom:8px; border-bottom:3px solid var(--purple); display:flex; align-items:center; gap:10px; scroll-margin-top:14px}
+  h2 .num{background:var(--purple); color:#fff; border-radius:9px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; flex:none}
+  h3{color:var(--purple); font-size:16px; margin:18px 0 8px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin:12px 0; box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  .term{color:var(--purple); font-weight:700}
+  .sci{background:#fff3cd; border-bottom:2px solid #f0c040; padding:0 3px; border-radius:3px; font-weight:600}
+  dl{margin:0}
+  dt{font-weight:700; color:var(--red); margin-top:13px}
+  dt:first-child{margin-top:0}
+  dd{margin:3px 0 0 0}
+  .plain{display:block; font-size:13px; color:#3a7a1d; background:#f3faec; border-left:3px solid var(--green); padding:6px 10px; border-radius:6px; margin-top:5px}
+  .plain b{color:#3a7a1d}
+  .keybox{border-left:5px solid var(--blue); background:#eef7fd; padding:12px 16px; border-radius:8px; margin:14px 0; font-size:14.5px}
+  .keybox b{color:#1278b0}
+  .warn{border-left:5px solid var(--orange); background:#fff6ec; padding:12px 16px; border-radius:8px; margin:14px 0; font-size:14px}
+  .warn b{color:var(--orange)}
+  code{background:#f3eef6; border:1px solid #e3d6ea; border-radius:5px; padding:1px 6px; font-family:"Consolas",monospace; font-size:13px; color:#6a2080}
+  pre{background:#2d2235; color:#f0e9f5; border-radius:10px; padding:14px 16px; overflow-x:auto; font-family:"Consolas",monospace; font-size:12.5px; line-height:1.5}
+  pre .kw{color:#ff9ed8} pre .cm{color:#9a8} pre .lit{color:#9edcff}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:13.5px}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+  th{background:var(--purple); color:#fff; font-weight:600}
+  tr:nth-child(even) td{background:#faf7fc}
+  .yes{color:#3a7a1d; font-weight:700} .no{color:var(--red); font-weight:700}
+  ul.tight{margin:6px 0; padding-left:20px} ul.tight li{margin:4px 0}
+  .algo{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:12px 0; border-left:6px solid var(--purple)}
+  .algo.dfs{border-left-color:var(--red)} .algo.bfs{border-left-color:var(--green)} .algo.ucs{border-left-color:var(--blue)}
+  .algo h3{margin:0 0 6px}
+  .badge{display:inline-block; font-size:11px; font-weight:700; color:#fff; border-radius:20px; padding:2px 9px; margin-left:6px}
+  .b-stack{background:var(--red)} .b-queue{background:var(--green)} .b-pq{background:var(--blue)}
+  .qa{background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 20px; margin:12px 0}
+  .qa summary{cursor:pointer; font-weight:700; color:var(--orange); padding:10px 0; font-size:15px}
+  .qa summary::marker{color:var(--red)}
+  .qa[open] summary{border-bottom:1px solid var(--line); margin-bottom:10px}
+  .flowmini{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; font-weight:600; margin:8px 0}
+  .flowmini .step{background:#faf2fc; border:1px solid #e3d6ea; border-radius:8px; padding:6px 11px; color:var(--purple)}
+  .flowmini .ar{color:var(--muted)}
+  .seq{font-family:"Consolas",monospace; font-weight:700; font-size:15px; background:#f3eef6; border-radius:8px; padding:8px 12px; display:inline-block; margin:4px 0}
+  .seq .s0{color:#000}.seq .s1{color:var(--green)}.seq .s2{color:var(--blue)}.seq .s3{color:var(--pink)}
+  .grid2{display:flex; gap:14px; flex-wrap:wrap}
+  .grid2 > div{flex:1 1 320px}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:40px}
+  .note{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Chapter 3 — Uninformed (Blind) Search</h1>
+    <p>Foundation of Artificial Intelligence · Russell &amp; Norvig + CS188 · Full study notes</p>
+  </header>
+  <p class="legend">
+    <span class="sci">yellow</span> = exact term from the slides ·
+    <span style="color:#3a7a1d;font-weight:600">green box</span> = plain-English explanation ·
+    <span style="color:#1278b0;font-weight:600">blue box</span> = key exam point.
+    The four colored <b>ZONE banners</b> below tell you which source file each part comes from (Concepts / Demos / Examples / Questions).
+  </p>
+
+  <div class="toc">
+    <b>Jump to:</b>
+    <ol>
+      <li><a href="#s1">Reflex vs. Planning Agents</a></li>
+      <li><a href="#s2">What is a Search Problem</a></li>
+      <li><a href="#s3">State Space Graph vs. Search Tree</a></li>
+      <li><a href="#s4">General Tree Search (fringe)</a></li>
+      <li><a href="#s5">DFS · BFS · UCS (the 3 algorithms)</a></li>
+      <li><a href="#s6">Evaluating Search Algorithms</a></li>
+      <li><a href="#sd">DEMOS — how the order works</a></li>
+      <li><a href="#se">WORKED EXAMPLES (step-by-step)</a></li>
+      <li><a href="#sq">DISCUSSION QUESTIONS (answered)</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ ZONE: CONCEPTS ============ -->
+  <div class="zone z-concepts">📘 CONCEPTS &nbsp;<small>— from the main lecture deck "Uninformed Search"</small></div>
+
+  <!-- 1 -->
+  <h2 id="s1"><span class="num">1</span>Reflex Agents vs. Planning Agents</h2>
+  <div class="card">
+    <p style="margin-top:0">Chapter opens by contrasting two agent mindsets. Search belongs to the <b>planning</b> side.</p>
+    <div class="grid2">
+      <div>
+        <h3 style="color:var(--red)">Reflex Agents</h3>
+        <ul class="tight">
+          <li>Choose action based on the <span class="sci">current percept</span> (and maybe current state).</li>
+          <li><span class="sci">Do not consider the future consequences</span> of their actions.</li>
+          <li>Consider <span class="sci">how the world IS</span>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--green)">Planning Agents</h3>
+        <ul class="tight">
+          <li>Ask <span class="sci">"what if"</span> — decisions based on <span class="sci">(hypothesized) consequences</span> of actions.</li>
+          <li>Must have a <span class="sci">model of how the world evolves</span> in response to actions.</li>
+          <li>Must <span class="sci">formulate a goal (test)</span>.</li>
+          <li>Consider <span class="sci">how the world WOULD BE</span>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="keybox"><b>Two key distinctions:</b> <b>Optimal vs. complete</b> planning, and <b>Planning vs. re-planning</b>.
+      <span class="plain"><b>Plain:</b> "how the world WOULD BE" (planning) vs. "how the world IS" (reflex) is the one-line difference to remember.</span>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <h2 id="s2"><span class="num">2</span>What Is a Search Problem?</h2>
+  <div class="card">
+    <p style="margin-top:0">A <span class="term">search problem</span> consists of these pieces:</p>
+    <dl>
+      <dt>State Space</dt>
+      <dd>The set of all possible <span class="sci">(abstracted) world configurations</span>. <span class="plain"><b>Romania example:</b> the cities.</span></dd>
+      <dt>Successor Function (with actions &amp; costs)</dt>
+      <dd>Given a state, returns the reachable next states, each with the <b>action</b> taken and its <b>cost</b>. <span class="plain"><b>Romania:</b> roads — "go to adjacent city, cost = distance."</span></dd>
+      <dt>Start State (Initial State) &amp; Goal State</dt>
+      <dd>Where you begin, and the <span class="sci">goal test</span> that checks if you've arrived. <span class="plain"><b>Romania:</b> Start = Arad; Goal test = "is state == Bucharest?"</span></dd>
+      <dt>Solution</dt>
+      <dd>A <span class="sci">sequence of actions (a plan)</span> which transforms the start state into a goal state.</dd>
+    </dl>
+    <div class="keybox"><b>Search operates over MODELS of the world</b> — the agent doesn't try plans in the real world, it plans <span class="sci">"in simulation."</span> So: <b>your search is only as good as your model.</b></div>
+  </div>
+
+  <!-- 3 -->
+  <h2 id="s3"><span class="num">3</span>State Space Graph vs. Search Tree</h2>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <h3>State Space Graph</h3>
+        <ul class="tight">
+          <li>A <span class="sci">mathematical representation</span> of a search problem.</li>
+          <li><span class="sci">Nodes</span> = (abstracted) world configurations.</li>
+          <li><span class="sci">Arcs</span> = successors (action results, may carry cost).</li>
+          <li><b>Each state occurs only ONCE.</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Search Tree</h3>
+        <ul class="tight">
+          <li>A <span class="sci">"what if" tree</span> of plans and their outcomes.</li>
+          <li><b>Root node</b> = the start/initial state.</li>
+          <li><b>Children</b> = successors.</li>
+          <li>Nodes show states, but <b>correspond to PLANS</b> (paths) that achieve those states.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="keybox"><b>The crucial link:</b> <span class="sci">Each NODE in the search tree is an entire PATH in the state-space graph.</span> A state can repeat many times in the tree (different paths reach it), even though it appears once in the graph.</div>
+    <div class="warn"><b>Why we don't just build them:</b> For most problems the full graph/tree is far too big to fit in memory. So <b>we construct both on demand, and construct as little as possible.</b> (A tiny 4-state graph with cycles can produce an infinite search tree.)</div>
+  </div>
+
+  <!-- 4 -->
+  <h2 id="s4"><span class="num">4</span>General Tree Search — the Engine Behind All 3</h2>
+  <div class="card">
+    <p style="margin-top:0">All three algorithms share one skeleton; they differ only in <b>which fringe node they pick next</b>.</p>
+<pre><span class="kw">function</span> TREE-SEARCH(problem, strategy) <span class="kw">returns</span> a solution, or failure
+   initialize the search tree using the initial state of problem
+   <span class="kw">loop do</span>
+      <span class="kw">if</span> no candidates for expansion <span class="kw">then return</span> failure
+      choose a leaf node for expansion according to <span class="kw">strategy</span>
+      <span class="kw">if</span> the node contains a goal state <span class="kw">then return</span> the solution
+      <span class="kw">else</span> expand the node and add resulting nodes to the tree
+   <span class="kw">end</span></pre>
+    <h3>Three important ideas (memorize these terms)</h3>
+    <dl>
+      <dt>Fringe</dt>
+      <dd>The set of <span class="sci">partial plans (leaf nodes) under consideration</span> — the "frontier" waiting to be expanded.</dd>
+      <dt>Expansion</dt>
+      <dd>Taking a fringe node and generating its successors (its children).</dd>
+      <dt>Exploration Strategy</dt>
+      <dd>The rule that answers the central question: <span class="sci">"Which fringe node do we explore next?"</span> — this is the ONLY thing that differs between DFS, BFS, and UCS.</dd>
+    </dl>
+    <p class="note">Goal of search: <b>expand as few tree nodes as possible</b> while still finding a solution.</p>
+  </div>
+
+  <!-- 5 -->
+  <h2 id="s5"><span class="num">5</span>The Three Uninformed Algorithms</h2>
+  <p style="font-size:13.5px;color:var(--muted);margin:0 0 6px"><b>"Uninformed" / "blind"</b> = the algorithm has <b>no information about where the goal is</b>; it only knows the states it has generated. The three differ purely by their <b>strategy</b> and their <b>fringe data structure</b>.</p>
+
+  <div class="algo dfs">
+    <h3>Depth-First Search (DFS)<span class="badge b-stack">fringe = Stack (LIFO)</span></h3>
+    <ul class="tight">
+      <li><b>Strategy:</b> <span class="sci">expand the deepest node first</span> — "working at the branch level" (go all the way down one branch before backing up).</li>
+      <li><span class="no">Complete?</span> <b>Not always</b> — if there is a <span class="sci">loop, you keep cycling</span> in it.</li>
+      <li><span class="no">Optimal?</span> <b>No</b> — not guaranteed to find the least-cost path.</li>
+    </ul>
+    <div class="plain"><b>LIFO = Last-In-First-Out</b> (a stack). The most recently added node is explored next → that's what drives it deep. (Data structure is standard for DFS; the deck states the "deepest first" strategy.)</div>
+  </div>
+
+  <div class="algo bfs">
+    <h3>Breadth-First Search (BFS)<span class="badge b-queue">fringe = Queue (FIFO)</span></h3>
+    <ul class="tight">
+      <li><b>Strategy:</b> <span class="sci">expand the shallowest node first</span> — "working at the layer/tier level" (finish an entire level before going deeper).</li>
+      <li><span class="yes">Complete?</span> <b>Yes</b> — if a solution exists, BFS finds it.</li>
+      <li><span class="no">Optimal?</span> <b>Only if all costs are 1</b> (equal-cost steps). Otherwise not optimal.</li>
+    </ul>
+    <div class="plain"><b>FIFO = First-In-First-Out</b> (a queue). Oldest node out first → explores level by level.</div>
+  </div>
+
+  <div class="algo ucs">
+    <h3>Uniform-Cost Search (UCS) <span class="note">(a.k.a. Branch &amp; Bound)</span><span class="badge b-pq">fringe = Priority Queue</span></h3>
+    <ul class="tight">
+      <li><b>Strategy:</b> <span class="sci">expand the cheapest node first</span> — priority = <span class="sci">cumulative (accumulative) cost</span> from the start.</li>
+      <li>Finds the <span class="sci">least-cost path</span> in a <b>weighted graph</b> ("weighted" = each edge carries a cost).</li>
+      <li>It explores in <span class="sci">increasing cost contours</span> (like ripples of equal total-cost spreading out).</li>
+      <li><span class="yes">Complete?</span> <b>Yes.</b> &nbsp; <span class="yes">Optimal?</span> <b>Yes!</b> (the good news)</li>
+      <li><b>The bad:</b> explores options in <span class="sci">every "direction"</span> and has <span class="sci">no information about the goal location</span> (it's still blind).</li>
+    </ul>
+    <div class="plain"><b>Priority Queue</b> = a queue that always hands you the lowest-cost item next, regardless of insertion order.</div>
+  </div>
+
+  <h3>Quick comparison (high-yield exam table)</h3>
+  <table>
+    <tr><th>Algorithm</th><th>Strategy (expand…)</th><th>Fringe</th><th>Complete?</th><th>Optimal?</th></tr>
+    <tr><td><b>DFS</b></td><td>deepest node first</td><td>Stack (LIFO)</td><td class="no">Not always (loops)</td><td class="no">No</td></tr>
+    <tr><td><b>BFS</b></td><td>shallowest node first</td><td>Queue (FIFO)</td><td class="yes">Yes</td><td>Only if all costs = 1</td></tr>
+    <tr><td><b>UCS</b></td><td>cheapest node first</td><td>Priority Queue</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+  </table>
+
+  <!-- 6 -->
+  <h2 id="s6"><span class="num">6</span>How to Assess a Search Algorithm — 4 Criteria</h2>
+  <div class="card">
+    <dl>
+      <dt>Completeness</dt>
+      <dd>Is the algorithm <span class="sci">guaranteed to find a solution when one exists?</span></dd>
+      <dt>Optimality</dt>
+      <dd>Does the strategy <span class="sci">find the optimal (least-cost) solution?</span></dd>
+      <dt>Time Complexity</dt>
+      <dd><span class="sci">How long does it take</span> to find a solution? (needs assumptions)</dd>
+      <dt>Space Complexity</dt>
+      <dd><span class="sci">How much memory</span> is needed to perform the search? (needs assumptions / knowing the states)</dd>
+    </dl>
+  </div>
+
+  <!-- ============ ZONE: DEMOS ============ -->
+  <div class="zone z-demos" id="sd">🎬 DEMOS &nbsp;<small>— from the file "Demos Uninformed Search" (these just illustrate the visiting ORDER)</small></div>
+  <div class="card">
+    <p style="margin-top:0">The demos file has no new theory — it's an <b>animation broken into frames</b> showing the exact order each algorithm visits nodes on one tree. Use them to <i>feel</i> the difference between "go deep" and "go wide."</p>
+
+    <h3 style="color:var(--red)">DFS — branch by branch</h3>
+    <p>DFS finishes one whole <b>branch</b> top-to-bottom before starting the next. On the demo tree the branches light up in order:</p>
+    <div class="flowmini">
+      <span class="step">Branch 1: 1→2→3→4</span><span class="ar">then</span>
+      <span class="step">Branch 2: …5→6→7</span><span class="ar">then</span>
+      <span class="step">Branch 3: …8</span><span class="ar">then</span>
+      <span class="step">Branch 4: …9→10</span>
+    </div>
+    <div class="plain"><b>Takeaway:</b> DFS plunges to the bottom of a branch first, then backtracks — "deepest node first."</div>
+
+    <h3 style="color:var(--green)">BFS — layer by layer</h3>
+    <p>BFS clears an entire <b>layer (tier)</b> before descending. On the demo tree the layers fill in order:</p>
+    <div class="flowmini">
+      <span class="step">Layer 1: 1</span><span class="ar">then</span>
+      <span class="step">Layer 2: 2 3 4</span><span class="ar">then</span>
+      <span class="step">Layer 3: 5 6 7 8</span><span class="ar">then</span>
+      <span class="step">Layer 4: 9 10</span>
+    </div>
+    <div class="plain"><b>Takeaway:</b> BFS visits everything at one depth before going deeper — "shallowest node first."</div>
+  </div>
+
+  <!-- ============ ZONE: EXAMPLES ============ -->
+  <div class="zone z-examples" id="se">✏️ WORKED EXAMPLES &nbsp;<small>— from the file "Examples: BFS, DFS, and UCS" (the step-by-step method you'll reproduce on the exam)</small></div>
+
+  <h2><span class="num">E1</span>BFS Method + Worked Example</h2>
+  <div class="card">
+    <h3>The procedure (level-order traversal)</h3>
+    <ol class="tight">
+      <li>Put the <b>starting node</b> in the <span class="sci">FIFO queue</span> and mark it visited (set to 1 in the <span class="sci">visited array</span>).</li>
+      <li>Pop a node off the queue and <b>print it</b> (add to the path).</li>
+      <li>Look up its neighbors in the <span class="sci">adjacency list</span>; push every <b>unvisited</b> neighbor into the queue and <b>mark it visited</b>.</li>
+      <li>Repeat until the queue is empty (or you reach the goal).</li>
+    </ol>
+    <div class="warn"><b>Critical rule the professor stresses:</b> you <b>mark a node visited the moment it is placed in the queue</b> — NOT when it is later popped. (This prevents adding the same node twice.)</div>
+
+    <h3>Worked Example (graph with nodes 1–9)</h3>
+    <p><b>Adjacency list:</b></p>
+    <table>
+      <tr><th>Node</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+      <tr><th>Neighbors</th><td>{}</td><td>{2,6}</td><td>{1,3,4}</td><td>{2}</td><td>{2,5}</td><td>{4,8}</td><td>{1,7,9}</td><td>{6,8}</td><td>{5,7}</td><td>{6}</td></tr>
+    </table>
+    <p style="margin-bottom:4px"><b>BFS result from node 1:</b></p>
+    <div class="seq"><span class="s0">1</span> &nbsp; <span class="s1">2 6</span> &nbsp; <span class="s2">3 4 7 9</span> &nbsp; <span class="s3">5 8</span></div>
+    <p class="note">Colors = levels: <span style="color:#000;font-weight:700">L0</span>=1, <span style="color:var(--green);font-weight:700">L1</span>={2,6}, <span style="color:var(--blue);font-weight:700">L2</span>={3,4,7,9}, <span style="color:var(--pink);font-weight:700">L3</span>={5,8}. (Within a level the order is your choice of direction.)</p>
+  </div>
+
+  <h2><span class="num">E2</span>DFS Method + Worked Example</h2>
+  <div class="card">
+    <h3>The procedure</h3>
+    <ol class="tight">
+      <li>Identify the start node, mark it visited.</li>
+      <li>Go to its first neighbor, mark visited, and <b>keep going deeper</b> into <i>that</i> neighbor's neighbors.</li>
+      <li>When a node has <b>no further unvisited depth</b>, <b>backtrack</b> to the last node that still has unvisited neighbors.</li>
+      <li>Continue until all nodes (or the goal) are visited.</li>
+    </ol>
+    <h3>Worked Example (nodes 1–8)</h3>
+    <p><b>Adjacency list:</b> 1→{2,3}, 2→{1,5,6}, 3→{1,4,7}, 4→{3,8}, 5→{2}, 6→{2}, 7→{3,8}, 8→{4,7}.</p>
+    <p style="margin-bottom:4px"><b>DFS result from node 1</b> (choosing the 2-branch first):</p>
+    <div class="seq"><span class="s1">1 2 5 6</span> &nbsp; <span class="s2">3 4 8 7</span></div>
+    <p class="note">Reading it: 1→2→5 (dead end, back to 2)→6 (back up to 1)→3→4→8→7. Two main branches off node 1.</p>
+  </div>
+
+  <h2><span class="num">E3</span>UCS Method + Worked Example</h2>
+  <div class="card">
+    <h3>The procedure (priority queue)</h3>
+    <ol class="tight">
+      <li>Insert the root/start node into the <span class="sci">priority queue</span> with cost 0.</li>
+      <li>Remove the element with the <b>highest priority = lowest cumulative cost</b>.</li>
+      <li>If it's the <b>goal node</b> → print total cost and <b>stop</b>.</li>
+      <li>Else → enqueue all its children with their <b>cumulative cost from the root</b> as priority; add current node to the visited list. Repeat.</li>
+    </ol>
+    <h3>Worked Example (Source → Dest)</h3>
+    <p>Edges &amp; costs: Source→A(1), Source→B(3), Source→C(5); A→G(3); B→F(5); C→E(2); E→Dest(1).</p>
+    <p><b>Expansion trace</b> (node, cumulative cost):</p>
+    <table>
+      <tr><th>Pop (cheapest)</th><th>Adds to queue</th><th>Note</th></tr>
+      <tr><td>(Source, 0)</td><td>(A,1) (B,3) (C,5)</td><td>expand start</td></tr>
+      <tr><td>(A,1)</td><td>(G,4)</td><td></td></tr>
+      <tr><td>(B,3)</td><td>(F,8)</td><td>B was cheaper than C, expand it</td></tr>
+      <tr><td>(G,4)</td><td>—</td><td>dead node (no children)</td></tr>
+      <tr><td>(C,5)</td><td>(E,7)</td><td>C cheaper than F(8)</td></tr>
+      <tr><td>(E,7)</td><td>(Dest,8)</td><td>E cheaper than F(8)</td></tr>
+      <tr><td>(Dest,8)</td><td>—</td><td class="yes">GOAL → stop</td></tr>
+    </table>
+    <div class="keybox"><b>Answer:</b> Path <b>Source → C → E → Dest</b>, total cost <b>8</b> (5+2+1), and <b>8 nodes explored</b> including the goal.
+    <span class="plain"><b>Note the catch:</b> A→G looks cheap early (cost 1 then 4), but UCS keeps comparing cumulative costs — the cheapest <i>complete</i> path to the goal wins, which is the C-E route, not the A or B branches.</span></div>
+  </div>
+
+  <!-- ============ ZONE: QUESTIONS ============ -->
+  <div class="zone z-questions" id="sq">❓ DISCUSSION QUESTIONS &nbsp;<small>— from the file "Discussion Questions Uninformed Searching Algorithms" (answered)</small></div>
+  <div class="card" style="border-left:5px solid var(--orange)">
+    <b>Good news:</b> the 4 discussion questions use the <b>same graphs as the worked examples above</b>, so these answers are reliable (not guessed). Each asks for: levels/branches, adjacency list, visited array, the queue/depth structure, and the final path.
+  </div>
+
+  <details class="qa" open>
+    <summary>Q1 — BFS from node {1} (the 9-node graph)</summary>
+    <ul class="tight">
+      <li><b>a. Levels:</b> L0={1}, L1={2,6}, L2={3,4,7,9}, L3={5,8}.</li>
+      <li><b>b. Adjacency list:</b> 1:{2,6}, 2:{1,3,4}, 3:{2}, 4:{2,5}, 5:{4,8}, 6:{1,7,9}, 7:{6,8}, 8:{5,7}, 9:{6}.</li>
+      <li><b>c. Visited array:</b> index 0 = 0; indices 1–9 all = 1 (every node gets visited).</li>
+      <li><b>d. FIFO queue order (enqueued):</b> 1, 2, 6, 3, 4, 7, 9, 5, 8 (popped in the same order).</li>
+      <li><b>e. BFS path:</b> <span class="seq">1 2 6 3 4 7 9 5 8</span></li>
+    </ul>
+  </details>
+
+  <details class="qa">
+    <summary>Q2 — BFS from node {1} (the 5-node graph: 1,2,3,4,5)</summary>
+    <ul class="tight">
+      <li><b>a. Levels:</b> L0={1}, L1={2,5}, L2={3,4}.</li>
+      <li><b>b. Adjacency list:</b> 1:{2,5}, 2:{1,5,3}, 3:{2,4,5}, 4:{3,5}, 5:{1,2,3,4}.</li>
+      <li><b>c. Visited array:</b> index 0 = 0; indices 1–5 all = 1.</li>
+      <li><b>d. FIFO queue order:</b> 1, 2, 5, 3, 4.</li>
+      <li><b>e. BFS path:</b> <span class="seq">1 2 5 3 4</span></li>
+    </ul>
+  </details>
+
+  <details class="qa">
+    <summary>Q3 — DFS from node {1} (the 8-node graph)</summary>
+    <ul class="tight">
+      <li><b>a. Main branches:</b> two branches off node 1 → the {2→5,6} branch and the {3→4,7,8} branch.</li>
+      <li><b>b. Adjacency list:</b> 1:{2,3}, 2:{1,5,6}, 3:{1,4,7}, 4:{3,8}, 5:{2}, 6:{2}, 7:{3,8}, 8:{4,7}.</li>
+      <li><b>c. Visited array:</b> index 0 = 0; indices 1–8 all = 1.</li>
+      <li><b>d. Depth graph / order:</b> 1→2→5 (back)→6 (back to 1)→3→4→8→7.</li>
+      <li><b>e. DFS path:</b> <span class="seq">1 2 5 6 3 4 8 7</span></li>
+    </ul>
+    <p class="note">Note: exact order within a node's neighbors is your choice of direction, but this matches the deck's worked DFS.</p>
+  </details>
+
+  <details class="qa">
+    <summary>Q4 — UCS from {Source} to {Dest} (step by step)</summary>
+    <p style="margin:6px 0">Expand cheapest cumulative cost each time:</p>
+    <ul class="tight">
+      <li>(Source,0) → adds (A,1),(B,3),(C,5)</li>
+      <li>(A,1) → adds (G,4)</li>
+      <li>(B,3) → adds (F,8)</li>
+      <li>(G,4) → dead node</li>
+      <li>(C,5) → adds (E,7)</li>
+      <li>(E,7) → adds (Dest,8)</li>
+      <li>(Dest,8) → goal reached, stop</li>
+    </ul>
+    <div class="keybox"><b>Final answer:</b> Path <b>Source → C → E → Dest</b>, total cost <b>8</b>, 8 nodes explored including the goal.</div>
+  </details>
+
+  <footer>Ch.3 Uninformed Search · Dr. Amani Yousef Owda · concepts + demos + examples + questions, all in one ✦</footer>
+
+</div>
+</body>
+</html>

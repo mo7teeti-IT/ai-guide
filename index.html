@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASTER Study Guide — Foundation of AI (all chapters, searchable)</title>
+<style>
+  :root{--purple:#7b2d8e;--red:#e8232a;--blue:#1aa3e8;--green:#7cc242;--orange:#e8821a;--ink:#222;--muted:#666;--line:#e3e3e8;--bg:#faf7fc;}
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 90px}
+  header.top{background:linear-gradient(135deg,#7b2d8e,#a23fb8);color:#fff;border-radius:0 0 16px 16px;padding:22px 26px;box-shadow:0 6px 22px rgba(123,45,142,.25)}
+  header.top h1{margin:0 0 4px;font-size:25px}
+  header.top p{margin:0;opacity:.92;font-size:13px}
+  /* sticky search */
+  .searchbar{position:sticky;top:0;z-index:50;background:rgba(250,247,252,.97);backdrop-filter:blur(4px);padding:12px 0;margin:0 0 8px;border-bottom:1px solid var(--line)}
+  .searchbar input{width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--purple);border-radius:10px;outline:none}
+  .searchbar .meta{display:flex;gap:10px;align-items:center;margin-top:7px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .searchbar button{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 10px;cursor:pointer}
+  .searchbar button:hover{border-color:var(--purple);color:var(--purple)}
+  mark{background:#ffe680;padding:0 1px;border-radius:2px}
+  /* toc */
+  .toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:10px 0}
+  .toc b{color:var(--purple)}
+  .toc a{display:inline-block;margin:3px 8px 3px 0;font-size:13px;color:var(--ink);text-decoration:none;background:#f3eef6;border-radius:7px;padding:4px 9px}
+  .toc a:hover{background:var(--purple);color:#fff}
+  .toc a .b{font-size:9px;font-weight:700;border-radius:10px;padding:0 5px;margin-left:4px}
+  .bdo{background:var(--orange);color:#fff}.bknow{background:var(--blue);color:#fff}
+  /* chapter */
+  .chapter{margin:26px 0 0;scroll-margin-top:90px}
+  .chapter > h2{color:#fff;background:linear-gradient(90deg,#7b2d8e,#a23fb8);border-radius:11px;padding:12px 18px;font-size:19px;display:flex;align-items:center;gap:10px}
+  .chapter.do > h2{background:linear-gradient(90deg,#b8431a,#e8821a)}
+  .tag{font-size:11px;font-weight:700;border-radius:20px;padding:2px 10px;background:rgba(255,255,255,.25)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  .card h3{color:var(--purple);font-size:16px;margin:0 0 8px}
+  .card h4{color:var(--red);font-size:14px;margin:12px 0 4px}
+  dt{font-weight:700;color:var(--red);margin-top:10px}
+  dt:first-child{margin-top:0}
+  dd{margin:2px 0 0 0;font-size:14px}
+  ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0;font-size:14px}
+  ol.tight{margin:6px 0;padding-left:22px}ol.tight li{margin:3px 0;font-size:14px}
+  .term{color:var(--purple);font-weight:700}
+  .fig{background:#eef7fd;border-left:4px solid var(--blue);border-radius:8px;padding:9px 13px;margin:9px 0;font-size:13px}
+  .fig b{color:#1278b0}
+  .note{background:#f3faec;border-left:4px solid var(--green);border-radius:8px;padding:8px 12px;margin:9px 0;font-size:13px}
+  .warn{background:#fff6ec;border-left:4px solid var(--orange);border-radius:8px;padding:8px 12px;margin:9px 0;font-size:13px}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:var(--purple);color:#fff}
+  tr:nth-child(even) td{background:#faf7fc}
+  code{background:#f3eef6;border:1px solid #e3d6ea;border-radius:5px;padding:1px 5px;font-family:Consolas,monospace;font-size:12.5px;color:#6a2080}
+  .formula{background:#2d2235;color:#f0e9f5;border-radius:8px;padding:9px 13px;font-family:Consolas,monospace;font-size:13px;margin:6px 0;overflow-x:auto}
+  .terms{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+  .terms span{background:#fff3cd;border:1px solid #f0c040;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+  .hidden{display:none !important}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>📚 MASTER Study Guide — Foundation of Artificial Intelligence</h1>
+  <p>Every chapter · all definitions, points, notes, terms &amp; OCR'd figures · type a keyword to search</p>
+</header>
+<div class="wrap">
+
+  <div class="searchbar">
+    <input id="q" type="text" placeholder="🔍 Search any keyword (e.g. 'admissible', 'PEAS', 'Bayes', 'backward chaining', 'frame')..." autocomplete="off">
+    <div class="meta">
+      <span id="count"></span>
+      <button onclick="clearSearch()">Clear</button>
+      <button onclick="toggleAll(true)">Expand all</button>
+      <button onclick="toggleAll(false)">Collapse all</button>
+      <span>Tip: search matches definitions, notes, terms &amp; figures across all chapters.</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>Chapters:</b>
+    <a href="#ch1">1 · Introduction<span class="b bknow">KNOW</span></a>
+    <a href="#ch2">2 · Intelligent Agents<span class="b bknow">KNOW</span></a>
+    <a href="#ch3">3 · Uninformed Search<span class="b bdo">DO</span></a>
+    <a href="#ch4">4 · Informed Search / A*<span class="b bdo">DO</span></a>
+    <a href="#ch5">5 · Knowledge Representation<span class="b bknow">KNOW</span></a>
+    <a href="#ch6">6 · Reasoning / Probability<span class="b bdo">DO</span></a>
+    <a href="#ch7">7 · Expert Systems<span class="b bknow">KNOW</span></a>
+    <a href="#ch8">8 · AI Stack &amp; Agentic AI<span class="b bknow">KNOW</span></a>
+    <a href="#ch9">9 · Automated Planning<span class="b bdo">DO</span></a>
+    <a href="#ch11">11 · AI Ethics<span class="b bknow">KNOW</span></a>
+  </div>
+
+<!-- ============================== CH1 ============================== -->
+<section class="chapter" id="ch1">
+  <h2>Chapter 1 — Introduction of AI <span class="tag">KNOW</span></h2>
+
+  <div class="card"><h3>Core Definitions</h3>
+    <dl>
+      <dt>Artificial Intelligence (AI)</dt><dd>The field concerned with not just understanding but also <b>building intelligent entities</b> — machines that can compute how to act effectively and safely in a wide variety of <b>novel situations</b>.</dd>
+      <dt>Agent</dt><dd>Something that acts (from Latin <i>agere</i>, "to do").</dd>
+      <dt>Rational Agent</dt><dd>One that acts so as to achieve the <b>best outcome</b>, or, when there is uncertainty, the <b>best expected outcome</b>. Slide term: <b>decision-making</b>.</dd>
+      <dt>Laws of Thought</dt><dd>Codified "right thinking" = <b>irrefutable reasoning processes</b>. Their study initiated the field called <b>logic</b> (Aristotle).</dd>
+      <dt>The "right thing" (summary)</dt><dd>That which is expected to <b>maximize goal achievement, given the available information</b>. Doesn't necessarily involve thinking — e.g. a blinking reflex.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>The 4 Approaches to "What is AI?"</h3>
+    <p>Two axes: think vs act × human vs rational.</p>
+    <table><tr><th></th><th>Like Humans</th><th>Rationally</th></tr>
+      <tr><td><b>Think</b></td><td>Think like humans (Cognitive Modeling)</td><td>Think rationally (Laws of Thought)</td></tr>
+      <tr><td><b>Act</b></td><td>Act like humans (Turing Test)</td><td>Act rationally (Rational Agent ★)</td></tr></table>
+  </div>
+
+  <div class="card"><h3>The 6 Main Components / Disciplines of AI</h3>
+    <h4>Turing Test (1950) — Acting Humanly</h4>
+    <p>Proposed by <b>Alan Turing</b> in "Computing Machinery and Intelligence." Premise: "Can machines think?" → reframed "Can machines behave intelligently?" A <b>human interrogator/judge</b> converses with a human and a machine; if the judge can't distinguish them, the machine passes.</p>
+    <ol class="tight">
+      <li><b>Natural Language Processing (NLP)</b> — communicate in a human language.</li>
+      <li><b>Knowledge Representation</b> — store what it knows or hears.</li>
+      <li><b>Automated Reasoning</b> — answer questions, draw new conclusions.</li>
+      <li><b>Machine Learning</b> — adapt to new circumstances, detect &amp; extrapolate patterns.</li>
+    </ol>
+    <h4>Total Turing Test (+2) — adds real-world interaction</h4>
+    <p>Turing saw physical simulation as unnecessary; others added it (interaction with objects/people in the real world).</p>
+    <ol class="tight" start="5">
+      <li><b>Computer Vision &amp; Speech Recognition</b> — perceive the world.</li>
+      <li><b>Robotics</b> — manipulate objects and move about.</li>
+    </ol>
+    <div class="note">"These six disciplines compose most of AI."</div>
+  </div>
+
+  <div class="card"><h3>Thinking Humanly — Cognitive Modeling</h3>
+    <p>To say a program thinks like a human we must know how humans think. Three ways to study human thought:</p>
+    <ul class="tight">
+      <li><b>Introspection</b> — catching our own thoughts as they go by.</li>
+      <li><b>Psychological Experiments</b> — observing a person in action.</li>
+      <li><b>Brain Imaging</b> — observing the brain in action.</li>
+    </ul>
+    <div class="note"><b>Key exam line:</b> once we have a <b>sufficiently precise theory of the mind</b>, it becomes possible to <b>express the theory as a computer program</b>. If the program's <b>input–output behavior</b> matches corresponding human behavior, that's evidence its mechanisms could operate in humans.</div>
+    <p style="font-size:13px"><b>Cognitive Science example:</b> Newell &amp; Simon's <b>GPS — General Problem Solver (1961)</b>; cared more about matching the <b>sequence &amp; timing of reasoning steps</b> to humans than just solving correctly.</p>
+  </div>
+
+  <div class="card"><h3>What we expect from computer agents</h3>
+    <ul class="tight"><li>Operate autonomously</li><li>Perceive their environment</li><li>Adapt to change</li><li>Create and pursue goals</li></ul>
+  </div>
+
+  <div class="card"><h3>Laws of Thought vs Rational Agent — why Rational Agent wins</h3>
+    <p>"We need a theory of <b>Rational Action</b>; rational thought by itself is not enough." Two advantages of the rational-agent approach:</p>
+    <ol class="tight">
+      <li><b>More general</b> — correct inference is just one of several possible mechanisms for achieving rationality.</li>
+      <li><b>More amenable to scientific development</b> — the standard of rationality is mathematically well-defined and completely general.</li>
+    </ol>
+  </div>
+
+  <div class="card"><h3>Limitations of the Rational Agent</h3>
+    <ol class="tight">
+      <li><b>Computational limitations</b> — make perfect rationality unachievable; the exact optimal action isn't always feasible (computational demands too high).</li>
+      <li><b>Time limitation</b> — acting appropriately when there isn't enough time to do all computations. Perfect rationality still a good starting point for theoretical analysis.</li>
+    </ol>
+  </div>
+
+  <div class="card"><h3>Scientific terms</h3>
+    <div class="terms"><span>Turing Test</span><span>Total Turing Test</span><span>NLP</span><span>Knowledge Representation</span><span>Automated Reasoning</span><span>Machine Learning</span><span>Computer Vision</span><span>Speech Recognition</span><span>Robotics</span><span>Cognitive Modeling</span><span>Introspection</span><span>Brain Imaging</span><span>Laws of Thought</span><span>logic</span><span>Rational Agent</span><span>Rational Action</span><span>GPS / General Problem Solver</span><span>Homo sapiens</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH2 ============================== -->
+<section class="chapter" id="ch2">
+  <h2>Chapter 2 — Intelligent Agents <span class="tag">KNOW</span></h2>
+
+  <div class="card"><h3>Core terms (agents &amp; environments)</h3>
+    <dl>
+      <dt>Agent</dt><dd>Anything that can be viewed as <b>perceiving its environment through sensors</b> and <b>acting upon it through actuators</b>.</dd>
+      <dt>Environment</dt><dd>Everything in the world that surrounds the agent but is not part of the agent itself.</dd>
+      <dt>Sensor</dt><dd>What the agent uses to perceive the environment (input). E.g. camera, GPS, eyes.</dd>
+      <dt>Actuator (effector)</dt><dd>What the agent uses to act on the environment (output). E.g. wheels, steering, display, hands.</dd>
+      <dt>Percept</dt><dd>The perceptual input at a single moment.</dd>
+      <dt>Percept Sequence</dt><dd>The complete history of everything the agent has ever perceived.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>Agent Function vs Agent Program</h3>
+    <dl>
+      <dt>Agent Function</dt><dd>The <b>abstract mathematical description</b> mapping any percept sequence → an action. An <b>external characterization</b> (a possibly infinite table). The "what."</dd>
+      <dt>Agent Program</dt><dd>The <b>concrete implementation</b> of the agent function, running within a physical system. The "how."</dd>
+    </dl>
+    <div class="note">One-liner: agent function = abstract math (what to do); agent program = concrete code (how). The table is infinite unless we bound percept-sequence length.</div>
+  </div>
+
+  <div class="card"><h3>Vacuum-cleaner example</h3>
+    <p>Two squares A &amp; B. Perceives location + dirt. Actions: Left, Right, Suck, NoOp. Simple agent function: if dirty → Suck; else move to other square.</p>
+    <div class="formula">function VACUUM-AGENT([location, status]):
+  if status = Dirty: return Suck
+  else if location = A: return Right
+  else if location = B: return Left</div>
+  </div>
+
+  <div class="card"><h3>Rationality &amp; Performance Measure</h3>
+    <dl>
+      <dt>Rational agent (informal)</dt><dd>One that does the right thing.</dd>
+      <dt>Performance measure</dt><dd>Evaluate an agent's behavior <b>by its consequences</b> — the sequence of environment states. The performance measure evaluates any given sequence of environment states.</dd>
+    </dl>
+    <div class="warn"><b>Golden rule:</b> design the performance measure according to <b>what you actually want achieved in the environment</b>, NOT how you think the agent should behave. (Reward "dirt cleaned" → agent dumps &amp; re-cleans dirt forever.)</div>
+    <h4>Rationality depends on 4 things</h4>
+    <ol class="tight">
+      <li>The performance measure (criterion of success)</li>
+      <li>The agent's prior knowledge of the environment</li>
+      <li>The actions the agent can perform</li>
+      <li>The agent's percept sequence to date</li>
+    </ol>
+    <div class="note"><b>Definition of a rational agent:</b> For each possible percept sequence, a rational agent should select an action <b>expected to maximize its performance measure</b>, given the evidence from the percept sequence and its built-in knowledge. Rationality maximizes the <b>expected</b> performance.</div>
+  </div>
+
+  <div class="card"><h3>Learning &amp; Autonomy</h3>
+    <dl>
+      <dt>Learning</dt><dd>A rational agent must not only gather information but <b>learn as much as possible</b> from what it perceives. ("a priori" = known beforehand.)</dd>
+      <dt>Autonomy</dt><dd>An agent that relies on the designer's prior knowledge rather than its own percepts <b>lacks autonomy</b>. A rational agent should be <b>autonomous</b> — learn to compensate for partial/incorrect prior knowledge.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>Task Environment — PEAS</h3>
+    <p>To build a rational agent, first specify the <b>task environment</b> = Performance + Environment + Actuators + Sensors.</p>
+    <div class="formula">PEAS = Performance · Environment · Actuators · Sensors</div>
+    <table><tr><th>Agent</th><th>P</th><th>E</th><th>A</th><th>S</th></tr>
+      <tr><td>Automated Taxi</td><td>safe, fast, legal, comfortable, max profit</td><td>roads, traffic, pedestrians, weather</td><td>steering, accelerator, brake, signal, horn, display</td><td>cameras, radar, GPS, speedometer, accelerometer, mics</td></tr>
+      <tr><td>Medical Diagnosis</td><td>healthy patient, minimize costs</td><td>patient, hospital, staff</td><td>display of questions, tests, diagnoses, treatments</td><td>keyboard entry of symptoms/findings/answers</td></tr>
+      <tr><td>English Tutor</td><td>maximize student's test score</td><td>set of students, testing agency</td><td>display of exercises, suggestions, corrections</td><td>keyboard entry</td></tr></table>
+    <div class="note">In designing an agent the <b>first step must always be to specify the task environment (PEAS) as fully as possible</b>.</div>
+  </div>
+
+  <div class="card"><h3>Properties of Environments — 5 dichotomies</h3>
+    <ul class="tight">
+      <li><b>Fully Observable vs Partially Observable</b> — fully = sensors give access to the complete (relevant) state; partial = noisy/inaccurate sensors or missing data. (Chess vs self-driving car.)</li>
+      <li><b>Single-Agent vs Multi-Agent</b> — crossword (single) vs chess (multi).</li>
+      <li><b>Static vs Dynamic</b> — dynamic = environment can change while the agent deliberates; static = doesn't. (Crossword static, taxi dynamic.)</li>
+      <li><b>Discrete vs Continuous</b> — applies to state, time, percepts, actions. Chess discrete; taxi continuous-state &amp; continuous-time.</li>
+      <li><b>Known vs Unknown</b> — about the agent's knowledge of the "laws of physics." Known = outcomes/probabilities given; unknown = must learn.</li>
+    </ul>
+    <div class="warn"><b>Trap:</b> Known ≠ Observable. Known = "do I know the rules?"; Observable = "can I see the current state?"</div>
+  </div>
+
+  <div class="card"><h3>Structure of Agents</h3>
+    <div class="formula">agent = architecture + program</div>
+    <p>architecture = hardware (sensors, actuators, CPU); program = the code. Simplest skeleton = table-driven agent (keeps whole percept sequence, looks up action in a table — impossibly large).</p>
+  </div>
+
+  <div class="card"><h3>The 4 Types of Agents (each builds on the last)</h3>
+    <dl>
+      <dt>1. Simple Reflex Agents</dt><dd>Act on the <b>current percept only</b>, ignoring percept history. Use <b>condition–action rules</b> (if condition then action). Only succeed in a <b>fully observable</b> environment. (Vacuum agent.)</dd>
+      <dt>2. Model-Based Reflex Agents</dt><dd>Handle <b>partial observability</b> by keeping an <b>internal state</b> based on percept history. Two factors: <b>Model</b> (knowledge of how the world works) + <b>Internal State</b> (current state from percept history). Updating needs: how the world evolves + how the agent's actions affect the world.</dd>
+      <dt>3. Goal-Based Agents</dt><dd>Add explicit <b>goal information</b> describing desirable situations; consider the future ("what will it be like if I do action A?"). Less efficient but more flexible (knowledge represented explicitly, can change the goal).</dd>
+      <dt>4. Utility-Based Agents</dt><dd>Goals alone aren't enough for high-quality behavior. Use a <b>utility function</b> ("quality of being useful") = an <b>internalization of the performance measure</b> — to choose the <b>best</b> way among alternatives. If utility agrees with the external performance measure, maximizing utility is rational.</dd>
+    </dl>
+    <div class="note">All four types can improve through <b>learning</b>.</div>
+  </div>
+
+  <div class="card"><h3>Scientific terms</h3>
+    <div class="terms"><span>sensors</span><span>actuators</span><span>effectors</span><span>percept</span><span>percept sequence</span><span>agent function</span><span>agent program</span><span>architecture</span><span>performance measure</span><span>rationality</span><span>autonomy</span><span>a priori</span><span>PEAS</span><span>task environment</span><span>fully/partially observable</span><span>single/multi-agent</span><span>static/dynamic</span><span>discrete/continuous</span><span>known/unknown</span><span>condition-action rules</span><span>internal state</span><span>model-based</span><span>goal-based</span><span>utility function</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH3 ============================== -->
+<section class="chapter do" id="ch3">
+  <h2>Chapter 3 — Uninformed (Blind) Search <span class="tag">DO</span></h2>
+
+  <div class="card"><h3>Reflex vs Planning Agents</h3>
+    <dl>
+      <dt>Reflex agents</dt><dd>Choose action on current percept; do NOT consider future consequences; consider <b>how the world IS</b>.</dd>
+      <dt>Planning agents</dt><dd>Ask <b>"what if"</b>; decisions based on hypothesized consequences; need a <b>model of how the world evolves</b>; must formulate a goal (test); consider <b>how the world WOULD BE</b>. Distinctions: optimal vs complete; planning vs re-planning.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>What is a Search Problem</h3>
+    <dl>
+      <dt>State Space</dt><dd>All possible (abstracted) world configurations. (Romania: cities.)</dd>
+      <dt>Successor Function (actions &amp; costs)</dt><dd>Given a state, returns reachable states + action + cost. (Romania: roads, cost = distance.)</dd>
+      <dt>Start State + Goal Test</dt><dd>Where you begin (Arad) + check if at goal ("is state == Bucharest?").</dd>
+      <dt>Solution</dt><dd>A <b>sequence of actions (a plan)</b> transforming start → goal.</dd>
+    </dl>
+    <div class="note">Search operates over <b>models</b> — planning is "in simulation." Your search is only as good as your model.</div>
+  </div>
+
+  <div class="card"><h3>State Space Graph vs Search Tree</h3>
+    <ul class="tight">
+      <li><b>State space graph:</b> mathematical representation; <b>nodes</b> = configurations, <b>arcs</b> = successors; each state appears <b>once</b>.</li>
+      <li><b>Search tree:</b> "what if" tree of plans; <b>root</b> = start; children = successors; nodes correspond to <b>PLANS (paths)</b>.</li>
+    </ul>
+    <div class="note"><b>Key link:</b> each <b>node in the search tree = an entire PATH in the state-space graph</b>. A state can repeat many times in the tree. Build both on demand, as little as possible (cycles → infinite tree).</div>
+  </div>
+
+  <div class="card"><h3>General Tree Search</h3>
+    <div class="formula">function TREE-SEARCH(problem, strategy):
+  initialize tree with initial state
+  loop:
+    if no candidates: return failure
+    choose a leaf node per STRATEGY
+    if node is goal: return solution
+    else expand node, add children to tree</div>
+    <dl>
+      <dt>Fringe</dt><dd>Set of partial plans (leaf nodes) under consideration — the frontier.</dd>
+      <dt>Expansion</dt><dd>Generating a node's successors.</dd>
+      <dt>Exploration strategy</dt><dd>Which fringe node to explore next — the ONLY difference between DFS/BFS/UCS.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>The 3 algorithms</h3>
+    <table><tr><th>Algorithm</th><th>Strategy (expand…)</th><th>Fringe</th><th>Complete?</th><th>Optimal?</th></tr>
+      <tr><td><b>DFS</b></td><td>deepest node first (branch level)</td><td>Stack (LIFO)</td><td>Not always (loops → cycling)</td><td>No</td></tr>
+      <tr><td><b>BFS</b></td><td>shallowest node first (layer level)</td><td>Queue (FIFO)</td><td>Yes (if solution exists)</td><td>Only if all costs = 1</td></tr>
+      <tr><td><b>UCS</b></td><td>cheapest node first (cumulative cost)</td><td>Priority Queue</td><td>Yes</td><td>Yes</td></tr></table>
+    <div class="note">UCS (a.k.a. Branch &amp; Bound) explores increasing <b>cost contours</b>. The bad: explores in every direction, no info about goal location (still blind).</div>
+  </div>
+
+  <div class="card"><h3>Evaluating a search algorithm — 4 criteria</h3>
+    <ul class="tight">
+      <li><b>Completeness</b> — guaranteed to find a solution if one exists?</li>
+      <li><b>Optimality</b> — finds the least-cost solution?</li>
+      <li><b>Time complexity</b> — how long to find a solution?</li>
+      <li><b>Space complexity</b> — how much memory?</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>Worked methods (BFS / DFS / UCS)</h3>
+    <h4>BFS (level-order)</h4>
+    <ol class="tight"><li>Put start in FIFO queue, mark visited.</li><li>Pop node, print it.</li><li>Push unvisited neighbors (from adjacency list), mark them visited.</li><li>Repeat until queue empty/goal.</li></ol>
+    <div class="warn"><b>Critical rule:</b> mark a node visited the moment it is <b>placed in the queue</b>, not when popped.</div>
+    <p><b>Example (9-node):</b> adj 1:{2,6},2:{1,3,4},3:{2},4:{2,5},5:{4,8},6:{1,7,9},7:{6,8},8:{5,7},9:{6}. Levels L0={1},L1={2,6},L2={3,4,7,9},L3={5,8}. <b>BFS = 1 2 6 3 4 7 9 5 8</b>.</p>
+    <h4>DFS</h4>
+    <p>Go deep down one branch, backtrack when no unvisited depth. <b>Example (8-node)</b> adj 1:{2,3},2:{1,5,6},3:{1,4,7},4:{3,8},5:{2},6:{2},7:{3,8},8:{4,7} → <b>DFS = 1 2 5 6 3 4 8 7</b>.</p>
+    <h4>UCS (priority queue)</h4>
+    <ol class="tight"><li>Insert root with cost 0.</li><li>Pop lowest cumulative cost.</li><li>If goal → print total cost, stop.</li><li>Else enqueue children with cumulative cost; add node to visited.</li></ol>
+    <p><b>Example:</b> S→A1,S→B3,S→C5,A→G3,B→F5,C→E2,E→Dest1. Trace: (S,0)→(A,1)(B,3)(C,5); (A,1)→(G,4); (B,3)→(F,8); (G,4) dead; (C,5)→(E,7); (E,7)→(Dest,8); goal. <b>Path S-C-E-Dest, cost 8, 8 nodes explored.</b></p>
+  </div>
+
+  <div class="card"><h3>Demos (visiting order)</h3>
+    <ul class="tight">
+      <li><b>DFS branch-by-branch:</b> 1→2→3→4, then 5→6→7, then 8, then 9→10 (finish each branch before next).</li>
+      <li><b>BFS layer-by-layer:</b> Layer1: 1; Layer2: 2 3 4; Layer3: 5 6 7 8; Layer4: 9 10 (clear each tier before descending).</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>Scientific terms</h3>
+    <div class="terms"><span>state space</span><span>successor function</span><span>initial/start state</span><span>goal test</span><span>solution/plan</span><span>state space graph</span><span>search tree</span><span>root node</span><span>nodes/arcs</span><span>fringe/frontier</span><span>expansion</span><span>exploration strategy</span><span>DFS</span><span>BFS</span><span>UCS</span><span>Branch &amp; Bound</span><span>FIFO queue</span><span>LIFO stack</span><span>priority queue</span><span>cumulative cost</span><span>cost contours</span><span>adjacency list</span><span>visited array</span><span>complete</span><span>optimal</span><span>time/space complexity</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH4 ============================== -->
+<section class="chapter do" id="ch4">
+  <h2>Chapter 4 — Informed Search (A*) <span class="tag">DO</span></h2>
+
+  <div class="card"><h3>Uninformed vs Informed</h3>
+    <ul class="tight">
+      <li><b>Uninformed:</b> explore without knowing distance to goal.</li>
+      <li><b>Informed:</b> explore <b>while knowing an estimate</b> of distance to goal. Two algorithms: <b>Greedy</b> and <b>A*</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>Heuristics</h3>
+    <dl>
+      <dt>Heuristic h(n)</dt><dd>A function that <b>estimates how close a state is to a goal</b> (problem-specific).</dd>
+    </dl>
+    <div class="formula">Manhattan distance: L = |x2 − x1| + |y2 − y1|
+Euclidean (straight-line): L = √((x2 − x1)² + (y2 − y1)²)</div>
+    <div class="fig"><b>📊 Romania heuristic:</b> straight-line-distance-to-Bucharest table, e.g. Arad 366, Sibiu 253, Fagaras 178, Rimnicu Vilcea 193, Pitesti 98, Bucharest 0, Timisoara 329, Zerind 374, Craiova 160, Urziceni 80, Giurgiu 77.</div>
+  </div>
+
+  <div class="card"><h3>Greedy Best-First Search</h3>
+    <ul class="tight">
+      <li>Expands the node with the <b>lowest h(n)</b> — "seems closest to goal." Orders by <b>forward cost h(n)</b> only.</li>
+      <li><b>Not optimal</b> (local-optimum trap), <b>not complete</b> (can cycle).</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>A* Search</h3>
+    <div class="formula">f(n) = g(n) + h(n)
+g(n) = exact (backward) cost from start to n
+h(n) = heuristic (forward) estimate from n to goal</div>
+    <p>Expands node with lowest <b>f(n)</b>. Combines UCS (g only) + Greedy (h only). Finds shortest path <b>if h is admissible</b>.</p>
+    <dl>
+      <dt>Admissible heuristic</dt><dd>Never <b>overestimates</b> the true cost: h(n) ≤ h*(n) for all n.</dd>
+    </dl>
+    <h4>Properties</h4>
+    <ul class="tight">
+      <li><b>Optimality:</b> with admissible h, A* finds the shortest path.</li>
+      <li><b>Completeness:</b> always finds a solution if one exists.</li>
+      <li><b>Flexibility:</b> tune heuristics per problem.</li>
+      <li><b>Limitations:</b> high memory (keeps all explored + unexplored nodes); performance depends heavily on heuristic quality.</li>
+    </ul>
+    <div class="note">Contours: UCS expands equally in all directions (big circle); A* expands mainly toward the goal (ellipse stretched start→goal).</div>
+  </div>
+
+  <div class="card"><h3>The exam graph + all 3 traces</h3>
+    <div class="fig"><b>📊 Graph:</b> edges S→a=1, a→b=1, a→d=3, a→e=8, b→c=1, e→d=1, d→G=2. Heuristics: S=6, a=5, b=6, c=7, d=2, e=1, G=0.</div>
+    <table><tr><th>Algorithm</th><th>Orders by</th><th>Path</th><th>Cost</th></tr>
+      <tr><td>UCS</td><td>g(n)</td><td>S→a→d→G</td><td>6</td></tr>
+      <tr><td>Greedy</td><td>h(n)</td><td>S→a→e→d→G</td><td>12 (not optimal)</td></tr>
+      <tr><td>A*</td><td>f=g+h</td><td>S→a→d→G</td><td>6 (optimal)</td></tr></table>
+    <p style="font-size:13px"><b>A* trace:</b> S f=0+6=6 → a f=1+5=6 → children b f=2+6=8, d f=4+2=6, e f=9+1=10 → pop d → G f=6+0=6. Admissibility holds (h*(S)=6, h*(a)=5, h*(e)=3, h*(d)=2 all ≥ given h), so A* is optimal; Greedy dives to e (h=1) ignoring the cost-8 edge → 12.</p>
+    <div class="note">One-liner: <b>Greedy = h only</b> (fast, not optimal); <b>UCS = g only</b> (optimal, blind); <b>A* = g+h</b> (optimal &amp; complete when h admissible).</div>
+  </div>
+
+  <div class="card"><h3>Applications &amp; terms</h3>
+    <p style="font-size:13px">Applications: video games, pathing/routing, resource planning, robot motion planning, machine translation, speech recognition.</p>
+    <div class="terms"><span>informed search</span><span>heuristic h(n)</span><span>Manhattan distance</span><span>Euclidean distance</span><span>Greedy best-first</span><span>forward cost</span><span>backward cost</span><span>A*</span><span>f(n)=g(n)+h(n)</span><span>admissible</span><span>consistency</span><span>optimality</span><span>completeness</span><span>local optimum</span><span>contours</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH5 ============================== -->
+<section class="chapter" id="ch5">
+  <h2>Chapter 5 — Knowledge Representation <span class="tag">KNOW + 2 draws</span></h2>
+
+  <div class="card"><h3>Definitions</h3>
+    <dl>
+      <dt>Knowledge Representation (KR)</dt><dd>How to represent facts about the real world in a form a machine can use to reason and solve problems. Study of how an agent's <b>beliefs, intentions, judgments</b> can be expressed for <b>automated reasoning</b>.</dd>
+      <dt>KRR</dt><dd>Knowledge Representation and Reasoning — represents real-world info so a machine can understand and use it. KR is NOT just storing data in a database.</dd>
+      <dt>Knowledge Base</dt><dd>A large store/library of facts about a topic.</dd>
+    </dl>
+    <p><b>Kinds of knowledge to represent (5):</b> Objects, Events, Performance, Facts, Meta-Knowledge.</p>
+  </div>
+
+  <div class="card"><h3>Types of Knowledge (5 — the pinwheel)</h3>
+    <ol class="tight">
+      <li><b>Declarative</b> — the "what" — facts/concepts (object facts).</li>
+      <li><b>Structural</b> — relationships between concepts/objects.</li>
+      <li><b>Procedural</b> — the "how-to" — rules, strategies, procedures.</li>
+      <li><b>Meta-Knowledge</b> — knowledge about knowledge.</li>
+      <li><b>Heuristic</b> — rule of thumb / expert experience.</li>
+    </ol>
+  </div>
+
+  <div class="card"><h3>AI Knowledge Cycle (5 stages)</h3>
+    <div class="formula">Perception → Learning + (Knowledge Representation ⇄ Reasoning) → Planning → Execution</div>
+    <ul class="tight">
+      <li><b>Perception</b> — takes in info (seeing, hearing, reading).</li>
+      <li><b>Learning</b> — deep-learning algorithms; recognize patterns, predict.</li>
+      <li><b>KR &amp; Reasoning</b> — "AI's brain"; sift data for insights (bidirectional).</li>
+      <li><b>Planning &amp; Execution</b> — planning needs <b>initial state, preconditions &amp; effects, sequence of actions</b>; also initial state, goal state, successor function (actions, cost).</li>
+    </ul>
+    <div class="note">Two one-liners: "Without knowledge … no intelligence." / "Without intelligence … knowledge is just static data."</div>
+  </div>
+
+  <div class="card"><h3>The 4 KR Techniques</h3>
+    <dl>
+      <dt>1. Logical Representation</dt><dd>Language with definite rules, <b>no ambiguity</b>; precise <b>syntax</b> (grammar) + <b>semantics</b> (meaning); supports <b>sound inference</b>. Two types:
+        <ul class="tight">
+          <li><b>Propositional Logic</b> — statements are <b>propositions</b> (declarative, true or false, not both). E.g. "3+3=7" (F), "5 is prime" (T).</li>
+          <li><b>Predicate Logic</b> — a <b>predicate</b> = expression over variables; becomes a proposition by assigning a value OR by <b>quantifying</b>. E.g. E(x,y)="x=y".</li>
+        </ul>
+        Adv: supports logical reasoning, basis for programming. Disadv: restrictions, hard to work with.</dd>
+      <dt>2. Semantic Networks</dt><dd>Network graph of <b>nodes (objects)</b> and <b>arcs (relationships)</b>. Relations: <b>IS-A (inheritance)</b> and <b>Kind-of / HAS-A</b>. Adv: natural, simple. Disadv: more computational time at runtime.</dd>
+      <dt>3. Production Rules</dt><dd>Form <b>IF (condition) THEN (action)</b>; rule "fires" when condition holds. Aliases: Condition-Action, Pattern-Action, Situation-Response, Feedback-Result.
+        <br>3 components: <b>(1) Global Database / Working Memory</b>, <b>(2) Production Rules / Knowledge Base</b>, <b>(3) Control System (Inference Engine)</b> — chooses rules, resolves conflicts (agenda). Adv: natural language, modular. Disadv: no learning, inefficient when many rules active.</dd>
+      <dt>4. Frames</dt><dd>A <b>frame</b> = record-like structure of <b>slots + slot values</b> (slot name + value = a <b>facet</b>). Adv: groups related data, easy to understand/extend, default values. Disadv: very generalized.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>Worked examples (the 2 "draw" questions)</h3>
+    <h4>Semantic network</h4>
+    <p>Cat→Animal (is-a), Cat→Fish (eat), Fish→Animal (is-a), Jim→Person (is-a), Person→Animal (is-a), Jim→Susy (like), Jim→Cat (like), Susy→Cat (is-a), Susy→Fish (like). Put Animal at top; inheritance: Susy is-a Cat is-a Animal ⇒ Susy is an Animal.</p>
+    <h4>Frame (named-entity extraction)</h4>
+    <table><tr><th>Slot</th><th>Value</th></tr><tr><td>Name</td><td>Ahmad</td></tr><tr><td>Profession</td><td>Computer Engineer</td></tr><tr><td>Age</td><td>37</td></tr><tr><td>Weight</td><td>70 kg</td></tr><tr><td>City</td><td>London</td></tr><tr><td>Country</td><td>UK</td></tr></table>
+  </div>
+
+  <div class="card"><h3>Challenges &amp; Applications</h3>
+    <p><b>Challenges (5):</b> Complexity, Ambiguity &amp; Vagueness, Scalability, Knowledge Acquisition, Reasoning &amp; Inference.</p>
+    <p><b>Applications:</b> Expert Systems, NLP, Robotics.</p>
+    <div class="terms"><span>KR</span><span>KRR</span><span>knowledge base</span><span>declarative/structural/procedural/meta/heuristic knowledge</span><span>perception</span><span>syntax</span><span>semantics</span><span>sound inference</span><span>proposition</span><span>propositional logic</span><span>predicate logic</span><span>quantifying</span><span>semantic network</span><span>IS-A</span><span>HAS-A</span><span>inheritance</span><span>frame</span><span>slot</span><span>facet</span><span>production rules</span><span>IF-THEN</span><span>working memory</span><span>inference engine</span><span>agenda</span><span>conflict resolution</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH6 ============================== -->
+<section class="chapter do" id="ch6">
+  <h2>Chapter 6 — Reasoning / Probability <span class="tag">DO — the math chapter</span></h2>
+
+  <div class="card"><h3>Types of Reasoning (6)</h3>
+    <ul class="tight">
+      <li><b>Deductive</b> — top-down; conclusions from existing facts (facts → conclusion).</li>
+      <li><b>Inductive</b> — generalize from observations → broad conclusion. Flow: Observations → Patterns → Hypothesis → Theory.</li>
+      <li><b>Common-sense</b> — reasoning from experience.</li>
+      <li><b>Abductive</b> — from incomplete facts → best/most likely explanation (diagnosis).</li>
+      <li><b>Monotonic</b> — new info only strengthens, never reverses, conclusions (cumulative knowledge).</li>
+      <li><b>Probabilistic</b> — combine probability with logic to handle uncertainty.</li>
+    </ul>
+    <div class="note"><b>Uncertainty</b> causes: incomplete information, equipment fault, climate/temperature variation, noise in data.</div>
+  </div>
+
+  <div class="card"><h3>Core probability definitions</h3>
+    <dl>
+      <dt>Probability</dt><dd>Numerical measure of likelihood; 0 ≤ P(A) ≤ 1.</dd>
+      <dt>Event</dt><dd>A possible outcome (a set of outcomes).</dd>
+      <dt>Sample space (S)</dt><dd>Collection of all possible events.</dd>
+      <dt>Random variable</dt><dd>Function assigning a value to each outcome; discrete or continuous; capital letters; has a domain.</dd>
+    </dl>
+    <div class="formula">Distribution axioms: ∀x P(X=x) ≥ 0 ; Σ_x P(X=x) = 1</div>
+  </div>
+
+  <div class="card"><h3>The 5 must-know formulas</h3>
+    <div class="formula">Marginal:     P(x) = Σ_y P(x, y)
+Conditional:  P(a | b) = P(a, b) / P(b)
+Normalize:    Z = Σ(all entries); divide every entry by Z
+Product rule: P(x, y) = P(y) · P(x | y)
+Bayes' rule:  P(x | y) = P(y | x) · P(x) / P(y)
+Independence: X ⊥ Y  iff  P(x, y) = P(x) · P(y)  for all x,y</div>
+  </div>
+
+  <div class="card"><h3>Worked example 1 — joint → marginal, conditional, independence</h3>
+    <div class="fig"><b>📊 Joint P(T,W):</b> hot/sun 0.4, hot/rain 0.1, cold/sun 0.2, cold/rain 0.3.</div>
+    <ul class="tight">
+      <li>Marginals: P(hot)=0.5, P(cold)=0.5; P(sun)=0.6, P(rain)=0.4.</li>
+      <li>Conditional: P(W=sun | T=cold) = 0.2/0.5 = <b>0.4</b>.</li>
+      <li>Independence: P(hot)·P(sun)=0.5×0.6=0.30 ≠ 0.40 → <b>NOT independent</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>Worked example 2 — Bayes (disease test)</h3>
+    <p>P(disease)=0.01, P(+|disease)=0.90, P(+|¬disease)=0.20.</p>
+    <div class="formula">P(+) = 0.90·0.01 + 0.20·0.99 = 0.009 + 0.198 = 0.207
+P(disease|+) = 0.009 / 0.207 ≈ 0.0435  (~4.35%)</div>
+    <div class="warn"><b>Gotcha:</b> even after a positive test, real chance is only ~4% because the prior is tiny.</div>
+  </div>
+
+  <div class="card"><h3>Normalization &amp; product-rule examples</h3>
+    <ul class="tight">
+      <li><b>Normalize:</b> counts 20,5,10,15 → Z=50 → 0.4, 0.1, 0.2, 0.3.</li>
+      <li><b>Product rule:</b> P(W): sun 0.8, rain 0.2; P(D|W): wet|sun 0.1, dry|sun 0.9, wet|rain 0.7, dry|rain 0.3 → joint 0.08, 0.72, 0.14, 0.06.</li>
+    </ul>
+    <div class="fig"><b>📊 Other joint P(X,Y):</b> +x+y 0.2, +x−y 0.3, −x+y 0.4, −x−y 0.1.</div>
+    <div class="terms"><span>deductive</span><span>inductive</span><span>abductive</span><span>monotonic</span><span>probabilistic reasoning</span><span>uncertainty</span><span>sample space</span><span>random variable</span><span>probability distribution</span><span>joint distribution</span><span>marginal</span><span>conditional probability</span><span>normalization (Z)</span><span>product rule</span><span>independence (X⊥Y)</span><span>Bayes' rule</span><span>prior</span><span>likelihood</span><span>posterior</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH7 ============================== -->
+<section class="chapter" id="ch7">
+  <h2>Chapter 7 — Expert Systems <span class="tag">KNOW</span></h2>
+
+  <div class="card"><h3>Definition</h3>
+    <dl>
+      <dt>Expert System</dt><dd>A computer-based system using AI to <b>solve complex problems and make decisions like a human expert</b>, by extracting knowledge from its knowledge base using reasoning and inference rules per user queries.</dd>
+    </dl>
+    <div class="note"><b>NOT</b> used to replace human experts — it <b>assists</b> humans. Works on a knowledge base of a specific domain (medicine, science, etc.); uses both facts and heuristics.</div>
+  </div>
+
+  <div class="card"><h3>Architecture — 3 components</h3>
+    <dl>
+      <dt>User Interface</dt><dd>Lets a non-expert user communicate; takes queries, displays output.</dd>
+      <dt>Inference Engine (Reasoning)</dt><dd>The <b>"brain"</b>; applies inference rules to the knowledge base to deduce conclusions. Two types: <b>Deterministic</b> (conclusions from facts &amp; rules, assumed true) and <b>Probabilistic</b> (conclusions contain uncertainty, based on probability).</dd>
+      <dt>Knowledge Base</dt><dd>Store of knowledge from domain experts; like a database; collections of objects + attributes. Bigger KB → more precise.</dd>
+    </dl>
+    <div class="fig"><b>📊 Architecture:</b> Non-Expert User → User Interface → Inference Engine ⇄ Knowledge Base ← Expert User (expert populates KB, non-expert consumes advice).</div>
+  </div>
+
+  <div class="card"><h3>Inference modes — Forward vs Backward Chaining</h3>
+    <dl>
+      <dt>Forward Chaining</dt><dd><b>Data-driven.</b> Start from available facts, apply rules to infer new facts → predict outcomes / what happens next. Example: stock-market prediction. (Facts → conclusion.)</dd>
+      <dt>Backward Chaining</dt><dd><b>Goal-driven.</b> Start from a hypothesis/goal, work backward to supporting facts → diagnosis (cause &amp; effect). Examples: stomach pain, blood cancer. (Goal → facts.)</dd>
+    </dl>
+    <div class="fig"><b>📊 Chaining tree:</b> Fact1+Fact2 →AND→ Decision1; Fact3+Fact4 →OR→ Decision2; Decision1+Decision2 →AND→ Decision3. Forward = left→right; Backward = arrows reversed (start at Decision3).</div>
+  </div>
+
+  <div class="card"><h3>Knowledge Base detail</h3>
+    <ul class="tight">
+      <li><b>Factual Knowledge</b> — based on facts, accepted by knowledge engineers.</li>
+      <li><b>Heuristic Knowledge</b> — based on practice, guessing, evaluation, experience.</li>
+      <li><b>Knowledge Representation</b> — formalizes KB using <b>If-else rules</b>.</li>
+      <li><b>Knowledge Acquisition</b> — extracting/organizing domain knowledge from experts into the KB.</li>
+    </ul>
+    <div class="fig"><b>📊 Medical KB table:</b> {Fever,cough,running nose,rashes}→Measles; {Fever,headache,chills,sore throat,cough,running nose}→Flu; {Headache,sneezing,sore throat,running nose,chills}→Cold; {Fever,chills,rashes}→Chickenpox.</div>
+  </div>
+
+  <div class="card"><h3>7-phase scenario (mononucleosis)</h3>
+    <p>Patient: fever, sore throat, swollen lymph nodes.</p>
+    <ol class="tight">
+      <li><b>Data Input</b> (User Interface) — doctor enters symptoms.</li>
+      <li><b>Inference Engine</b> — asks "difficulty swallowing?", forms hypotheses.</li>
+      <li><b>Knowledge Base</b> — candidates: strep throat, mononucleosis, tonsillitis.</li>
+      <li><b>Rule-Based Reasoning</b> — rule: "if fever + swollen lymph nodes but NO difficulty swallowing → mononucleosis."</li>
+      <li><b>Diagnosis</b> — mononucleosis.</li>
+      <li><b>Recommendations</b> — rest, fluids, antivirals, further tests.</li>
+      <li><b>Explanations</b> — cites the specific symptoms and rules used.</li>
+    </ol>
+  </div>
+
+  <div class="card"><h3>Probabilistic ES, Benefits, Limitations</h3>
+    <p><b>Probability-Based ES:</b> uses probability theory + conditional probabilities to handle uncertainty; outputs ranked diagnoses (e.g. Influenza 70%, Viral infection 50%, Common cold 30%) — a quantitative likelihood assessment.</p>
+    <p><b>Benefits:</b> Consistency, Availability (24/7), Cost-Effectiveness, Knowledge Preservation.</p>
+    <p><b>Limitations:</b> Knowledge Limitation (depends on KB completeness), Lack of Flexibility (only programmed rules), Maintenance (needs updates, resource-intensive).</p>
+    <div class="terms"><span>expert system</span><span>inference engine</span><span>knowledge base</span><span>user interface</span><span>forward chaining</span><span>backward chaining</span><span>data-driven</span><span>goal-driven</span><span>deterministic engine</span><span>probabilistic engine</span><span>factual knowledge</span><span>heuristic knowledge</span><span>knowledge acquisition</span><span>rule-based reasoning</span><span>hypothesis</span><span>conditional probabilities</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH8 ============================== -->
+<section class="chapter" id="ch8">
+  <h2>Chapter 8 — AI Stack &amp; New (Agentic) Era <span class="tag">KNOW</span></h2>
+
+  <div class="card"><h3>The Basic AI Stack (nested subsets)</h3>
+    <dl>
+      <dt>Artificial Intelligence (AI)</dt><dd>The ability of machines to imitate human intelligence.</dd>
+      <dt>Machine Learning (ML)</dt><dd>Subset of AI; algorithms learn from past data to predict on new data / identify trends.</dd>
+      <dt>Deep Learning (DL)</dt><dd>Subset of ML; learns from complex data using <b>neural networks</b>.</dd>
+      <dt>Generative AI</dt><dd>AI that can <b>create new content</b> (text, audio, code, video, images).</dd>
+    </dl>
+    <div class="fig"><b>📊 Concentric circles:</b> AI ⊃ ML ⊃ DL (strict containment).</div>
+  </div>
+
+  <div class="card"><h3>The 3 types of Machine Learning</h3>
+    <ul class="tight">
+      <li><b>Supervised</b> — learns from <b>labeled data</b> → predictions/classification.</li>
+      <li><b>Unsupervised</b> — finds patterns in <b>unlabeled data</b> → clustering, dimensionality reduction.</li>
+      <li><b>Reinforcement</b> — agents learn by <b>interacting with an environment</b> and receiving <b>rewards/punishments</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>Deep Learning — Neural Networks</h3>
+    <p>Interconnected <b>nodes/neurons</b> in a layered structure resembling the brain. <b>Function approximation</b> = estimating an unknown function from historical observations.</p>
+    <div class="fig"><b>📊 Architecture:</b> Input layer → Hidden layer 1 → Hidden layer 2 → Output layer.</div>
+    <div class="formula">Single neuron: inputs X1,X2 ; weights w1,w2 ; bias b
+Y = f(w1·X1 + w2·X2 + b)</div>
+  </div>
+
+  <div class="card"><h3>Generative AI → LLMs → Multimodal</h3>
+    <ul class="tight">
+      <li><b>Generative AI</b> produces content: text, audio, code, video, images.</li>
+      <li><b>LLM (Large Language Model)</b> = instance of Gen AI. Chat models: GPT-4.1 (flagship), GPT-4o (fast/flexible), GPT-4o Audio, ChatGPT-4o. Gemini: 2.5 Pro (most powerful thinking), 2.5 Flash (best price-performance, thinking budget), 2.0 Flash (agentic, multimodal).</li>
+      <li><b>Multimodal:</b> Prompt → Generative AI Model → Response, where prompt &amp; response can be text/image/audio/video.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>Agentic AI: the 5-stage ladder (increasing autonomy)</h3>
+    <ol class="tight">
+      <li><b>AI &amp; ML</b> — turn data into decisions (supervised/unsupervised/RL, transformers, CNNs, NLP).</li>
+      <li><b>Deep Learning</b> — multi-layered NNs (LSTMs, attention, transfer learning, LLMs).</li>
+      <li><b>Gen AI</b> — generate content/code at scale (RAG, prompt engineering, multimodal, hallucination mitigation).</li>
+      <li><b>AI Agents</b> — execute complex tasks autonomously (tool use/function calling, planning ReAct/CoT/ToT, goal decomposition, human-in-the-loop).</li>
+      <li><b>Agentic AI</b> — automate entire processes (multi-agent collaboration, agent protocols, state persistence, self-improving agents, long-term autonomy).</li>
+    </ol>
+    <div class="note"><b>AI Agent vs Agentic AI:</b> an Agent executes individual complex tasks (tools, planning, oversight); Agentic AI automates end-to-end processes via coordinated, self-improving, persistent multi-agent systems.</div>
+    <div class="terms"><span>AI</span><span>ML</span><span>DL</span><span>Generative AI</span><span>supervised</span><span>unsupervised</span><span>reinforcement</span><span>labeled/unlabeled data</span><span>clustering</span><span>neural network</span><span>input/hidden/output layer</span><span>weights</span><span>bias</span><span>function approximation</span><span>LLM</span><span>GPT-4o</span><span>Gemini</span><span>multimodal</span><span>RAG</span><span>ReAct</span><span>CoT</span><span>ToT</span><span>AI Agents</span><span>Agentic AI</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH9 ============================== -->
+<section class="chapter do" id="ch9">
+  <h2>Chapter 9 — Automated Planning <span class="tag">DO (light)</span></h2>
+
+  <div class="card"><h3>What is planning</h3>
+    <dl>
+      <dt>Planning</dt><dd>Devising a series of actions/procedures to accomplish a goal: assess current situation → identify intended outcome → develop a strategy of steps. Used in robotics, games, logistics, healthcare.</dd>
+      <dt>Planning agent vs reactive agent</dt><dd>Reactive (simple reflex) responds immediately; planning agents <b>anticipate future states and generate a structured plan before execution</b>.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>Problem representation (same 4 parts as search)</h3>
+    <ul class="tight">
+      <li><b>State space</b> — all possible states (determined by applying actions to initial states).</li>
+      <li><b>Successor function</b> — actions + costs (with constraints).</li>
+      <li><b>Start / initial state</b>.</li>
+      <li><b>Goal state</b> (single or multiple).</li>
+    </ul>
+    <p>Planning = searching the state space for a path to the goal. State = combination of all relevant facts (e.g. robot position + holding-flag).</p>
+  </div>
+
+  <div class="card"><h3>Robot Navigation example (DO)</h3>
+    <div class="fig"><b>📊 Grid 6×6:</b> robot (0,0), item (2,3), delivery (5,5), not holding. Operators: Move Up (y−1), Down (y+1), Left (x−1), Right (x+1), Pick Up (at item cell), Drop Off (at delivery cell).</div>
+    <p><b>Plan:</b> Right→(0,1)→(0,2)→(0,3), Down→(1,3)→(2,3), <b>Pick Up</b> (holding), Down→(3,3)→(4,3)→(5,3), Right→(5,4)→(5,5), <b>Drop Off</b> → goal. ~10 actions.</p>
+    <div class="note">State = position AND holding-flag. Pick Up precondition: robot co-located with item; Drop Off: robot at delivery point.</div>
+  </div>
+
+  <div class="card"><h3>Blocks World example (DO)</h3>
+    <p><b>4-block:</b> Start A,B,C on table, D on C. Goal: A on B on D (D on table), C alone. Plan: Grab D, Pickup D, Put D on table; Grab B, Pickup B, <b>Stack B on D</b>; Grab A, Pickup A, Stack A on B. (9 actions.)</p>
+    <div class="warn">Traps: unstack D from C first; build bottom-up (D→B→A); it's "Stack B on D" not "on C" (the 3-block problem uses "Stack B on C").</div>
+  </div>
+
+  <div class="card"><h3>Algorithms for Automated Planning (4 families)</h3>
+    <dl>
+      <dt>1. Classical Planning</dt><dd>Find a sequence of actions in a <b>discrete, static, fully observable</b> environment. Three agent tasks: <b>Planning, Acting, Learning</b>. Two methods:
+        <ul class="tight">
+          <li><b>FSSP — Forward State Space Planning</b> = forward (progression) search: start at initial state, search forward toward the goal.</li>
+          <li><b>BSSP — Backward State Space Planning</b> = backward (regression) search: start at the goal, use the <b>inverse of actions</b> to search backward to the initial state.</li>
+        </ul></dd>
+      <dt>2. Probabilistic Planning</dt><dd>Handles uncertainty; actions have outcomes with probabilities. Uses <b>MDPs</b> and <b>POMDPs</b>. Example: autonomous vehicles.</dd>
+      <dt>3. Reactive Planning</dt><dd>For dynamic/unpredictable environments; <b>no pre-computed plan</b>, real-time reaction. Lacks long-term foresight. Example: obstacle avoidance, game AI.</dd>
+      <dt>4. Hierarchical Task Network (HTN)</dt><dd>Break complex tasks into sub-tasks (<b>hierarchical decomposition</b>). Example: robot assembling a product.</dd>
+    </dl>
+    <div class="fig"><b>📊 R&amp;N progression/regression figure:</b> uses literals like At(P1,A), Fly(P1,A,B). (a) Forward = ground states left→right toward goal; (b) Backward = state descriptions from goal using inverse actions.</div>
+    <div class="terms"><span>planning</span><span>planning agent</span><span>state space</span><span>successor function</span><span>initial/goal state</span><span>action/operator</span><span>precondition</span><span>effect</span><span>plan</span><span>classical planning</span><span>FSSP</span><span>BSSP</span><span>progression search</span><span>regression search</span><span>probabilistic planning</span><span>MDP</span><span>POMDP</span><span>reactive planning</span><span>HTN</span><span>hierarchical decomposition</span><span>blocks world</span></div>
+  </div>
+</section>
+
+<!-- ============================== CH11 ============================== -->
+<section class="chapter" id="ch11">
+  <h2>Chapter 11 — AI Ethics &amp; Future <span class="tag">KNOW</span></h2>
+
+  <div class="card"><h3>Definitions</h3>
+    <dl>
+      <dt>Ethics of AI</dt><dd>The part of the <b>ethics of technology</b> specific to robots and other AI entities. Two concerns: (a) the <b>moral behavior of humans</b> as they design/build/use/treat AI, and (b) <b>machine ethics</b> = the moral behavior of <b>artificial moral agents (AMAs)</b>.</dd>
+      <dt>Robot ethics</dt><dd>The morality of how humans <b>design, construct, use, and treat robots</b>; considers harm to and benefit for humans.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>The 7 Key Areas of AI Ethics</h3>
+    <ol class="tight">
+      <li><b>Bias and Fairness</b></li>
+      <li><b>Privacy &amp; Security</b></li>
+      <li><b>Transparency &amp; Explainability</b></li>
+      <li><b>Accountability</b></li>
+      <li><b>Safety</b></li>
+      <li><b>Human Dignity</b></li>
+      <li><b>Social and Environmental Impact</b></li>
+    </ol>
+  </div>
+
+  <div class="card"><h3>The areas in detail</h3>
+    <dl>
+      <dt>Bias and Fairness</dt><dd>Systems vulnerable to biases from human makers; <b>training data can be biased</b>. Examples: Microsoft/IBM/Face++ detected white men's gender more accurately than darker-skinned men; <b>Amazon</b> scrapped its hiring AI that preferred males (trained on 10 yrs of mostly-male data).</dd>
+      <dt>Privacy &amp; Security</dt><dd>Data privacy, protection, security. <b>California Consumer Privacy Act (CCPA)</b>; rethink storage of <b>personally identifiable data (PII)</b>; defend against surveillance, hacking, cyberattacks.</dd>
+      <dt>Transparency &amp; Explainability</dt><dd>Be clear who trains the AI, what data, what drives recommendations; explain decisions per stakeholder; humans must know they're interacting with AI + its capabilities/limitations.</dd>
+      <dt>Accountability</dt><dd>Mechanisms ensuring responsibility for AI outcomes; <b>auditability</b> (assess algorithms, data, design); accessible <b>redress</b>.</dd>
+      <dt>Safety</dt><dd>AI must not exceed what's necessary for a legitimate aim; use <b>risk assessment</b>. <b>Safety risks</b> = unwanted harms; <b>security risks</b> = vulnerabilities to attack.</dd>
+      <dt>Human Dignity</dt><dd><b>Joseph Weizenbaum (1976):</b> AI shouldn't replace roles requiring respect &amp; care — customer service, therapist, nursemaid for elderly, soldier, judge, police officer.</dd>
+    </dl>
+  </div>
+
+  <div class="card"><h3>Responsible use, benefits, dangers</h3>
+    <p><b>Tom Chatfield (2020):</b> AI should be fair, empower everyone, reliable &amp; safe, understandable, secure &amp; private, accountable, aligned with human values, explainable, respect data rights, socially beneficial, and remain under <b>meaningful human control</b>.</p>
+    <p><b>Can AI be dangerous?</b> "the wrong hands might belong to the technology itself" (superintelligence). <b>Putin:</b> "Whoever becomes the leader in this sphere will become the ruler of the world."</p>
+    <div class="fig"><b>📊 Bias data figure:</b> gender-classification accuracy — Darker Female worst (~65–79%), Lighter Male/Female near 100%; Amazon Rekognition misclassified Oprah Winfrey as "appears to be male 76.5%."</div>
+    <div class="terms"><span>ethics of AI</span><span>machine ethics</span><span>artificial moral agents (AMAs)</span><span>robot ethics</span><span>bias &amp; fairness</span><span>training data bias</span><span>privacy &amp; security</span><span>CCPA</span><span>PII</span><span>transparency</span><span>explainability</span><span>accountability</span><span>auditability</span><span>redress</span><span>safety risk</span><span>security risk</span><span>risk assessment</span><span>human dignity</span><span>Weizenbaum</span><span>Chatfield</span><span>meaningful human control</span><span>superintelligence</span></div>
+  </div>
+</section>
+
+  <footer>MASTER Study Guide · Foundation of Artificial Intelligence · Dr. Amani Yousef Owda · all chapters, searchable ✦</footer>
+</div>
+
+<script>
+const q = document.getElementById('q');
+const countEl = document.getElementById('count');
+const cards = Array.from(document.querySelectorAll('.card'));
+const chapters = Array.from(document.querySelectorAll('.chapter'));
+
+function clearHighlights(el){
+  el.querySelectorAll('mark').forEach(m=>{ m.replaceWith(document.createTextNode(m.textContent)); });
+  el.normalize();
+}
+function highlight(el, term){
+  const rx = new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    if(n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) return;
+    if(rx.test(n.nodeValue)){
+      const span=document.createElement('span');
+      span.innerHTML=n.nodeValue.replace(rx,'<mark>$1</mark>');
+      n.replaceWith(span);
+    }
+  });
+}
+function run(){
+  const term = q.value.trim();
+  cards.forEach(clearHighlights);
+  if(!term){
+    cards.forEach(c=>c.classList.remove('hidden'));
+    chapters.forEach(ch=>ch.classList.remove('hidden'));
+    countEl.textContent='';
+    return;
+  }
+  const t = term.toLowerCase();
+  let hits=0;
+  cards.forEach(c=>{
+    const match = c.textContent.toLowerCase().includes(t);
+    c.classList.toggle('hidden', !match);
+    if(match){ hits++; highlight(c, term); }
+  });
+  chapters.forEach(ch=>{
+    const anyVisible = ch.querySelectorAll('.card:not(.hidden)').length>0;
+    ch.classList.toggle('hidden', !anyVisible);
+  });
+  countEl.textContent = hits ? (hits+' card'+(hits>1?'s':'')+' match "'+term+'"') : 'No matches for "'+term+'"';
+}
+q.addEventListener('input', run);
+function clearSearch(){ q.value=''; run(); q.focus(); }
+function toggleAll(){ /* reserved */ }
+</script>
+</body>
+</html>
